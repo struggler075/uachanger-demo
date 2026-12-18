@@ -32,6 +32,32 @@
     return current?.lang||document.documentElement.lang||'ru';
   }
 
+
+
+  // The original uses this local schedule when the manual override is off.
+  const operatorClock=new Intl.DateTimeFormat('en-GB',{
+    timeZone:'Europe/Kyiv',hour:'2-digit',minute:'2-digit',hourCycle:'h23'
+  });
+  const operatorLabels={
+    ru:['Оператор офлайн','Оператор онлайн'],
+    en:['Operator offline','Operator online'],
+    uk:['Оператор офлайн','Оператор онлайн'],
+    es:['Operador desconectado','Operador en línea'],
+    pt:['Operador offline','Operador online']
+  };
+
+  function updateOperatorBadges() {
+    const [hour,minute]=operatorClock.format(new Date()).split(':').map(Number);
+    const time=hour*60+minute;
+    const online=time>=9*60&&time<23*60;
+    for(const badge of document.querySelectorAll('header .mui-pvk3pd')){
+      const lang=badge.closest('[lang]')?.lang||document.documentElement.lang;
+      const title=badge.querySelector('.mui-1fpis4w');
+      badge.classList.toggle('ua-operator-offline',!online);
+      if(title)title.textContent=(operatorLabels[lang]||operatorLabels.ru)[Number(online)];
+    }
+  }
+
   function initialize() {
     const reference=window.UAShellUi;
     if (!reference) return;
@@ -133,6 +159,8 @@
     window.addEventListener('scroll',updateTop,{passive:true});
     window.addEventListener('hashchange',updateTop);
     updateTop();
+    updateOperatorBadges();
+    window.setInterval(updateOperatorBadges,30000);
 
     if(/\/(aml-checker|crypto-deposit)(?:\/|$)/.test(location.pathname)){
       const script=document.createElement('script');
