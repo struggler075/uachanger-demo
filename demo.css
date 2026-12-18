@@ -389,3 +389,17 @@ label[data-shrink="false"] + .MuiInputBase-formControl .mui-tlq56y:focus::-webki
   width: 100%;
   aspect-ratio: var(--demo-banner-aspect, auto);
 }
+
+/* Operator status uses the original offline border and text. */
+.ua-operator-offline {
+  border: 1px solid #424242;
+}
+
+.ua-operator-offline::before,
+.ua-operator-offline::after {
+  display: none;
+}
+
+.ua-operator-offline .mui-1fpis4w {
+  color: #424242;
+}
