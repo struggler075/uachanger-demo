@@ -125,6 +125,15 @@
   if(!main)return;
 
   async function aml(){
+    // Keep the address editable even if the cached page still has old form attributes.
+    const wallet=main.querySelector('[data-aml-wallet]') ||
+      main.querySelector('input[type="text"][placeholder]:not(.MuiSelect-nativeInput)');
+    if(wallet instanceof HTMLInputElement){
+      wallet.readOnly=false;
+      wallet.disabled=false;
+      wallet.autocomplete='off';
+      wallet.removeAttribute('name');
+    }
     const [coin,network]=main.querySelectorAll('[role=combobox]');
     if(!coin||!network)return;
     let coins=[],networks=[];

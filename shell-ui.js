@@ -136,7 +136,7 @@
 
     if(/\/(aml-checker|crypto-deposit)(?:\/|$)/.test(location.pathname)){
       const script=document.createElement('script');
-      script.src=new URL('services-ui.js',base);
+      script.src=new URL('services-ui.js?v=2',base);
       document.head.append(script);
     }
   }
