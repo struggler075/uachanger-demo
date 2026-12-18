@@ -71,27 +71,6 @@
   display: none;
 }
 
-.demo-status {
-  width: min(360px, calc(100vw - 32px));
-  padding: 24px;
-  border: 0;
-  border-radius: 12px;
-  background: #fff;
-  color: #111;
-  box-shadow: 0 8px 32px #0005;
-  font: inherit;
-}
-
-.demo-status button {
-  padding: 8px 16px;
-  border: 0;
-  border-radius: 8px;
-  background: #1145ff;
-  color: #fff;
-  font: inherit;
-  cursor: pointer;
-}
-
 /* The original rails use Swiper. Native scrolling keeps them usable offline. */
 .swiper.demo-banners,
 .swiper.demo-popular,
