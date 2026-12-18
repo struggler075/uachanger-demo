@@ -1,0 +1,193 @@
+.ua-auth-dialog .mui-cic2h9{user-select:none;display:inline-block;flex-shrink:0}
+.ua-auth-dialog .mui-1az7el1{display:inline-flex;flex-direction:column;position:relative;min-width:0px;padding:0px;margin:0px;border:0px;vertical-align:top;width:100%}
+.ua-auth-dialog .mui-1az7el1>.MuiBox-root{margin-bottom:8px}
+.ua-auth-dialog .mui-60vqfc{font-style:inherit;font-variant:inherit;font-weight:inherit;font-stretch:inherit;line-height:inherit;font-family:inherit;font-optical-sizing:inherit;font-size-adjust:inherit;font-kerning:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-language-override:inherit;letter-spacing:inherit;color:currentcolor;border:0px;box-sizing:content-box;background:none;margin:0px;-webkit-tap-highlight-color:transparent;display:block;min-width:0px;width:100%;animation-name:mui-auto-fill-cancel;animation-duration:10ms;padding:13px 30px;font-size:16px;height:inherit}
+.ua-auth-dialog .mui-60vqfc::-webkit-input-placeholder{color:currentcolor;opacity:0.42;transition:opacity 200ms cubic-bezier(0.4,0,0.2,1)}
+.ua-auth-dialog .mui-60vqfc:focus{outline:0px}
+.ua-auth-dialog .mui-60vqfc:invalid{box-shadow:none}
+.ua-auth-dialog .mui-60vqfc::-webkit-search-decoration{appearance:none}
+.ua-auth-dialog label[data-shrink="false"]+.MuiInputBase-formControl .mui-60vqfc::-webkit-input-placeholder{opacity:0!important}
+.ua-auth-dialog label[data-shrink="false"]+.MuiInputBase-formControl .mui-60vqfc:focus::-webkit-input-placeholder{opacity:0.42}
+.ua-auth-dialog .mui-60vqfc.Mui-disabled{opacity:1;-webkit-text-fill-color:rgb(66,66,66)}
+.ua-auth-dialog .mui-60vqfc:-webkit-autofill{animation-duration:5000s;animation-name:mui-auto-fill}
+.ua-auth-dialog .mui-1224uqi{font-size:16px;font-family:Raleway,"Raleway Fallback";box-sizing:border-box;position:relative;cursor:text;display:inline-flex;-webkit-box-align:center;align-items:center;width:100%;border-radius:8px;line-height:19px;color:rgb(0,0,0);background-color:rgb(255,255,255);font-weight:500;border:1px solid rgb(0,0,0)}
+.ua-auth-dialog .mui-1224uqi.Mui-disabled{color:rgb(66,66,66);cursor:default}
+.ua-auth-dialog .mui-1ov46kg{display:flex;flex-direction:column}
+.ua-auth-dialog .mui-1ov46kg>:not(style):not(style){margin:0px}
+.ua-auth-dialog .mui-1ov46kg>:not(style)~:not(style){margin-top:16px}
+.ua-auth-dialog .mui-1orv6po{display:flex;flex-direction:column}
+.ua-auth-dialog .mui-1orv6po>:not(style):not(style){margin:0px}
+.ua-auth-dialog .mui-1orv6po>:not(style)~:not(style){margin-top:24px}
+.ua-auth-dialog .mui-1l3uoj6{background-color:rgb(246,246,246);color:rgb(0,0,0);transition:box-shadow 300ms cubic-bezier(0.4,0,0.2,1);box-shadow:var(--Paper-shadow);background-image:var(--Paper-overlay);min-height:inherit;border-radius:8px;margin:32px;position:relative;overflow-y:auto;display:flex;flex-direction:column;max-height:calc(100% - 64px);max-width:400px;width:calc(100% - 64px)}
+.ua-auth-dialog .mui-1l3uoj6.MuiPaperMenu{background-color:rgb(237,237,237);border-radius:0px}
+@media print{.ua-auth-dialog .mui-1l3uoj6{overflow-y:visible;box-shadow:none}}
+@media (max-width:463.95px){.ua-auth-dialog .mui-1l3uoj6.MuiDialog-paperScrollBody{max-width:calc(100% - 64px)}}
+.ua-auth-dialog .mui-9senke{display:inline-flex;-webkit-box-align:center;align-items:center;-webkit-box-pack:center;justify-content:center;box-sizing:border-box;-webkit-tap-highlight-color:transparent;background-color:transparent;outline:0px;border:0px;margin:0px;cursor:pointer;user-select:none;vertical-align:middle;appearance:none;text-decoration:none;text-align:center;flex:0 0 auto;border-radius:50%;color:rgba(0,0,0,0.54);transition:background-color 150ms cubic-bezier(0.4,0,0.2,1);--IconButton-hoverBg: rgba(0, 0, 0, 0.04);padding:5px;font-size:1.125rem;position:absolute;top:8px;right:8px;z-index:1}
+.ua-auth-dialog .mui-9senke.Mui-disabled{pointer-events:none;cursor:default}
+@media print{.ua-auth-dialog .mui-9senke{print-color-adjust:exact}}
+.ua-auth-dialog .MuiRadioGroup-root .mui-9senke.MuiPaper-root{background-color:transparent;border-radius:8px;transition:0.3s;cursor:pointer;border:1px solid rgba(0,0,0,0.12)}
+.ua-auth-dialog .MuiRadioGroup-root .mui-9senke.MuiPaper-root:hover:not(.Mui-disabled){border-color:rgb(0,0,0);background-color:rgb(246,246,246)}
+.ua-auth-dialog .MuiRadioGroup-root .mui-9senke.MuiPaper-root.Mui-checked,.ua-auth-dialog .MuiRadioGroup-root .mui-9senke.MuiPaper-root.Mui-selected,.ua-auth-dialog .MuiRadioGroup-root .mui-9senke.MuiPaper-root[aria-pressed="true"],.ua-auth-dialog .MuiRadioGroup-root .mui-9senke.MuiPaper-root[aria-checked="true"]{background-color:rgb(0,0,0);border:1px solid rgb(0,0,0)}
+.ua-auth-dialog .MuiRadioGroup-root .mui-9senke.Mui-disabled{border:1px solid rgb(0,0,0)}
+.ua-auth-dialog .MuiRadioGroup-root .mui-9senke.Mui-disabled *{color:rgb(0,0,0);opacity:0.7}
+.ua-auth-dialog .mui-9senke:hover{background-color:var(--IconButton-hoverBg)}
+@media (hover:none){.ua-auth-dialog .mui-9senke:hover{background-color:transparent}}
+.ua-auth-dialog .mui-9senke.Mui-disabled{background-color:transparent;color:rgba(0,0,0,0.26)}
+.ua-auth-dialog .mui-9senke.MuiIconButton-loading{color:transparent}
+.ua-auth-dialog .mui-70lrkk{margin:0px;font-weight:500;font-size:20px;line-height:28px;font-family:Raleway,"Raleway Fallback";flex:0 0 auto;padding:16px}
+@media (min-width:600px){.ua-auth-dialog .mui-70lrkk{padding:24px 24px 16px}}
+.ua-auth-dialog .mui-1vv83ol{flex:1 1 auto;overflow-y:auto;padding:16px}
+.ua-auth-dialog .MuiDialogTitle-root+.mui-1vv83ol{padding-top:0px}
+@media (min-width:600px){.ua-auth-dialog .mui-1vv83ol{padding:24px}}
+.ua-auth-dialog .mui-1qm1lh{margin-bottom:16px}
+.ua-auth-dialog .mui-1cf2u23{font-family:Raleway,"Raleway Fallback";padding:0px;position:relative;font-weight:500;color:rgb(0,0,0);font-size:16px;line-height:1.5}
+.ua-auth-dialog .mui-1cf2u23.Mui-focused{color:rgb(17,69,255)}
+.ua-auth-dialog .mui-1cf2u23.Mui-disabled{color:rgb(66,66,66)}
+.ua-auth-dialog .mui-1cf2u23.Mui-error{color:rgb(211,47,47)}
+.ua-auth-dialog .mui-b6x67f.Mui-error{color:rgb(211,47,47)}
+.ua-auth-dialog .mui-1jc5qox{display:inline-flex;flex-direction:column;position:relative;min-width:0px;padding:0px;margin:0px;border:0px;vertical-align:top}
+.ua-auth-dialog .mui-1jc5qox>.MuiBox-root{margin-bottom:8px}
+.ua-auth-dialog .mui-1v7yx4o{font-size:16px;font-family:Raleway,"Raleway Fallback";box-sizing:border-box;position:relative;cursor:text;display:inline-flex;-webkit-box-align:center;align-items:center;border-radius:8px;line-height:19px;color:rgb(0,0,0);background-color:rgb(255,255,255);font-weight:500;border:1px solid rgb(0,0,0)}
+.ua-auth-dialog .mui-1v7yx4o.Mui-disabled{color:rgb(66,66,66);cursor:default}
+.ua-auth-dialog .mui-v22a3n{display:flex;max-height:2em;-webkit-box-align:center;align-items:center;white-space:nowrap;color:rgba(0,0,0,0.54);margin-left:8px;padding-right:8px}
+.ua-auth-dialog .mui-irm59t{display:inline-flex;-webkit-box-align:center;align-items:center;-webkit-box-pack:center;justify-content:center;position:relative;box-sizing:border-box;-webkit-tap-highlight-color:transparent;background-color:transparent;outline:0px;border:0px;margin:0px;cursor:pointer;user-select:none;vertical-align:middle;appearance:none;text-decoration:none;text-align:center;flex:0 0 auto;font-size:1.5rem;padding:8px;border-radius:50%;transition:background-color 150ms cubic-bezier(0.4,0,0.2,1);--IconButton-hoverBg: rgba(0, 0, 0, 0.04);color:rgb(0,0,0)}
+.ua-auth-dialog .mui-irm59t.Mui-disabled{pointer-events:none;cursor:default}
+@media print{.ua-auth-dialog .mui-irm59t{print-color-adjust:exact}}
+.ua-auth-dialog .MuiRadioGroup-root .mui-irm59t.MuiPaper-root{background-color:transparent;border-radius:8px;transition:0.3s;cursor:pointer;border:1px solid rgba(0,0,0,0.12)}
+.ua-auth-dialog .MuiRadioGroup-root .mui-irm59t.MuiPaper-root:hover:not(.Mui-disabled){border-color:rgb(0,0,0);background-color:rgb(246,246,246)}
+.ua-auth-dialog .MuiRadioGroup-root .mui-irm59t.MuiPaper-root.Mui-checked,.ua-auth-dialog .MuiRadioGroup-root .mui-irm59t.MuiPaper-root.Mui-selected,.ua-auth-dialog .MuiRadioGroup-root .mui-irm59t.MuiPaper-root[aria-pressed="true"],.ua-auth-dialog .MuiRadioGroup-root .mui-irm59t.MuiPaper-root[aria-checked="true"]{background-color:rgb(0,0,0);border:1px solid rgb(0,0,0)}
+.ua-auth-dialog .MuiRadioGroup-root .mui-irm59t.Mui-disabled{border:1px solid rgb(0,0,0)}
+.ua-auth-dialog .MuiRadioGroup-root .mui-irm59t.Mui-disabled *{color:rgb(0,0,0);opacity:0.7}
+.ua-auth-dialog .mui-irm59t:hover{background-color:var(--IconButton-hoverBg)}
+@media (hover:none){.ua-auth-dialog .mui-irm59t:hover{background-color:transparent}}
+.ua-auth-dialog .mui-irm59t.Mui-disabled{background-color:transparent;color:rgba(0,0,0,0.26)}
+.ua-auth-dialog .mui-irm59t.MuiIconButton-loading{color:transparent}
+.ua-auth-dialog .mui-irm59t svg{width:19px}
+.ua-auth-dialog .mui-1gig39j{display:inline-flex;-webkit-box-align:center;align-items:center;-webkit-box-pack:center;justify-content:center;position:relative;box-sizing:border-box;-webkit-tap-highlight-color:transparent;outline:0px;margin:0px;cursor:pointer;user-select:none;vertical-align:middle;appearance:none;text-decoration:none;font-family:Raleway,"Raleway Fallback";border:0px;background-color:var(--variant-containedBg);box-shadow:rgba(0,0,0,0.2) 0px 3px 1px -2px,rgba(0,0,0,0.14) 0px 2px 2px 0px,rgba(0,0,0,0.12) 0px 1px 5px 0px;--variant-textColor: #1145FF;--variant-outlinedColor: #1145FF;--variant-outlinedBorder: rgba(17, 69, 255, 0.5);--variant-containedColor: #202130;--variant-containedBg: #1145FF;transition:background-color 250ms cubic-bezier(0.4,0,0.2,1),box-shadow 250ms cubic-bezier(0.4,0,0.2,1),border-color 250ms cubic-bezier(0.4,0,0.2,1);min-width:0px;text-transform:none;font-weight:500;border-radius:8px;color:rgb(255,255,255);padding:15px 40px;font-size:16px;line-height:19px}
+.ua-auth-dialog .mui-1gig39j.Mui-disabled{pointer-events:none;cursor:default}
+@media print{.ua-auth-dialog .mui-1gig39j{print-color-adjust:exact}}
+.ua-auth-dialog .MuiRadioGroup-root .mui-1gig39j.MuiPaper-root{background-color:transparent;border-radius:8px;transition:0.3s;cursor:pointer;border:1px solid rgba(0,0,0,0.12)}
+.ua-auth-dialog .MuiRadioGroup-root .mui-1gig39j.MuiPaper-root:hover:not(.Mui-disabled){border-color:rgb(0,0,0);background-color:rgb(246,246,246)}
+.ua-auth-dialog .MuiRadioGroup-root .mui-1gig39j.MuiPaper-root.Mui-checked,.ua-auth-dialog .MuiRadioGroup-root .mui-1gig39j.MuiPaper-root.Mui-selected,.ua-auth-dialog .MuiRadioGroup-root .mui-1gig39j.MuiPaper-root[aria-pressed="true"],.ua-auth-dialog .MuiRadioGroup-root .mui-1gig39j.MuiPaper-root[aria-checked="true"]{background-color:rgb(0,0,0);border:1px solid rgb(0,0,0)}
+.ua-auth-dialog .MuiRadioGroup-root .mui-1gig39j.Mui-disabled{border:1px solid rgb(0,0,0)}
+.ua-auth-dialog .MuiRadioGroup-root .mui-1gig39j.Mui-disabled *{color:rgb(0,0,0);opacity:0.7}
+.ua-auth-dialog .mui-1gig39j:hover{text-decoration:none}
+.ua-auth-dialog .mui-1gig39j.Mui-disabled{color:rgba(0,0,0,0.26)}
+.ua-auth-dialog .mui-1gig39j:hover{box-shadow:rgba(0,0,0,0.2) 0px 2px 4px -1px,rgba(0,0,0,0.14) 0px 4px 5px 0px,rgba(0,0,0,0.12) 0px 1px 10px 0px}
+@media (hover:none){.ua-auth-dialog .mui-1gig39j:hover{box-shadow:rgba(0,0,0,0.2) 0px 3px 1px -2px,rgba(0,0,0,0.14) 0px 2px 2px 0px,rgba(0,0,0,0.12) 0px 1px 5px 0px}}
+.ua-auth-dialog .mui-1gig39j:active{box-shadow:rgba(0,0,0,0.2) 0px 5px 5px -3px,rgba(0,0,0,0.14) 0px 8px 10px 1px,rgba(0,0,0,0.12) 0px 3px 14px 2px}
+.ua-auth-dialog .mui-1gig39j.Mui-focusVisible{box-shadow:rgba(0,0,0,0.2) 0px 3px 5px -1px,rgba(0,0,0,0.14) 0px 6px 10px 0px,rgba(0,0,0,0.12) 0px 1px 18px 0px}
+.ua-auth-dialog .mui-1gig39j.Mui-disabled{color:rgba(0,0,0,0.26);box-shadow:none;background-color:rgba(0,0,0,0.12)}
+@media (hover:hover){.ua-auth-dialog .mui-1gig39j:hover{--variant-containedBg: rgb(11, 48, 178);--variant-textBg: rgba(17, 69, 255, 0.04);--variant-outlinedBorder: #1145FF;--variant-outlinedBg: rgba(17, 69, 255, 0.04)}}
+.ua-auth-dialog .mui-1gig39j.MuiButton-loading{color:transparent}
+.ua-auth-dialog .mui-1gig39j.MuiButtonMenu-active{color:rgb(17,69,255)}
+.ua-auth-dialog .mui-1gig39j.MuiButtonMenu-open{color:rgb(17,69,255)}
+.ua-auth-dialog .mui-1gig39j.MuiButtonMenu-open .MuiButton-endIcon>svg{transform:rotate(180deg)}
+.ua-auth-dialog .mui-1gig39j.MuiButtonFilter-root{color:rgb(0,0,0)}
+.ua-auth-dialog .mui-1gig39j.MuiButtonFilter-root:hover{background-color:rgba(17,69,255,0.12)}
+.ua-auth-dialog .mui-1gig39j.MuiButtonFilter-selected{color:rgb(0,0,0);background-color:rgba(17,69,255,0.12)}
+.ua-auth-dialog .mui-twjf55{display:inline-flex;-webkit-box-align:center;align-items:center;-webkit-box-pack:center;justify-content:center;position:relative;box-sizing:border-box;-webkit-tap-highlight-color:transparent;outline:0px;margin:0px;cursor:pointer;user-select:none;vertical-align:middle;appearance:none;text-decoration:none;font-family:Raleway,"Raleway Fallback";transition:background-color 250ms cubic-bezier(0.4,0,0.2,1),box-shadow 250ms cubic-bezier(0.4,0,0.2,1),border-color 250ms cubic-bezier(0.4,0,0.2,1),color 250ms cubic-bezier(0.4,0,0.2,1);border-width:1px;border-style:solid;border-image:none;border-color:var(--variant-outlinedBorder, currentColor);background-color:var(--variant-outlinedBg);--variant-textColor: #1145FF;--variant-outlinedColor: #1145FF;--variant-outlinedBorder: rgba(17, 69, 255, 0.5);--variant-containedColor: #202130;--variant-containedBg: #1145FF;min-width:0px;text-transform:none;font-weight:500;border-radius:8px;color:rgb(0,0,0);padding:15px 40px;font-size:16px;line-height:19px}
+.ua-auth-dialog .mui-twjf55.Mui-disabled{pointer-events:none;cursor:default}
+@media print{.ua-auth-dialog .mui-twjf55{print-color-adjust:exact}}
+.ua-auth-dialog .MuiRadioGroup-root .mui-twjf55.MuiPaper-root{background-color:transparent;border-radius:8px;transition:0.3s;cursor:pointer;border:1px solid rgba(0,0,0,0.12)}
+.ua-auth-dialog .MuiRadioGroup-root .mui-twjf55.MuiPaper-root:hover:not(.Mui-disabled){border-color:rgb(0,0,0);background-color:rgb(246,246,246)}
+.ua-auth-dialog .MuiRadioGroup-root .mui-twjf55.MuiPaper-root.Mui-checked,.ua-auth-dialog .MuiRadioGroup-root .mui-twjf55.MuiPaper-root.Mui-selected,.ua-auth-dialog .MuiRadioGroup-root .mui-twjf55.MuiPaper-root[aria-pressed="true"],.ua-auth-dialog .MuiRadioGroup-root .mui-twjf55.MuiPaper-root[aria-checked="true"]{background-color:rgb(0,0,0);border:1px solid rgb(0,0,0)}
+.ua-auth-dialog .MuiRadioGroup-root .mui-twjf55.Mui-disabled{border:1px solid rgb(0,0,0)}
+.ua-auth-dialog .MuiRadioGroup-root .mui-twjf55.Mui-disabled *{color:rgb(0,0,0);opacity:0.7}
+.ua-auth-dialog .mui-twjf55:hover{text-decoration:none}
+.ua-auth-dialog .mui-twjf55.Mui-disabled{color:rgba(0,0,0,0.26)}
+.ua-auth-dialog .mui-twjf55.Mui-disabled{border:1px solid rgba(0,0,0,0.12)}
+@media (hover:hover){.ua-auth-dialog .mui-twjf55:hover{--variant-containedBg: rgb(11, 48, 178);--variant-textBg: rgba(17, 69, 255, 0.04);--variant-outlinedBorder: #1145FF;--variant-outlinedBg: rgba(17, 69, 255, 0.04)}}
+.ua-auth-dialog .mui-twjf55.MuiButtonMenu-active{color:rgb(17,69,255)}
+.ua-auth-dialog .mui-twjf55.MuiButtonMenu-open{color:rgb(17,69,255)}
+.ua-auth-dialog .mui-twjf55.MuiButtonMenu-open .MuiButton-endIcon>svg{transform:rotate(180deg)}
+.ua-auth-dialog .mui-twjf55.MuiButtonFilter-root{color:rgb(0,0,0)}
+.ua-auth-dialog .mui-twjf55.MuiButtonFilter-root:hover{background-color:rgba(17,69,255,0.12)}
+.ua-auth-dialog .mui-twjf55.MuiButtonFilter-selected{color:rgb(0,0,0);background-color:rgba(17,69,255,0.12)}
+.ua-auth-dialog .mui-j2as55{display:inherit;margin-right:8px;margin-left:-4px}
+.ua-auth-dialog .mui-j2as55>:nth-of-type(1){font-size:22px}
+.ua-auth-dialog .mui-1r84gjt{margin:0px;font-weight:400;font-size:12px;line-height:16px;text-align:center}
+.ua-auth-dialog .mui-12qbcc6{margin:0px;font-style:inherit;font-variant:inherit;font-stretch:inherit;font-family:inherit;font-optical-sizing:inherit;font-size-adjust:inherit;font-kerning:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-language-override:inherit;line-height:inherit;letter-spacing:inherit;text-decoration-line:underline;text-decoration-thickness:initial;text-decoration-style:initial;text-decoration-color:var(--Link-underlineColor);-webkit-box-align:center;align-items:center;cursor:pointer;color:rgb(0,0,0);display:inline;font-size:inherit;text-underline-offset:1.5px;font-weight:600}
+.ua-auth-dialog .mui-12qbcc6:hover{text-decoration-color:inherit}
+.ua-auth-dialog .mui-9jay18{display:flex;flex-direction:row;-webkit-box-pack:justify;justify-content:space-between}
+.ua-auth-dialog .mui-15e59ko{margin:0px;font-style:inherit;font-variant:inherit;font-stretch:inherit;font-size:inherit;font-family:inherit;font-optical-sizing:inherit;font-size-adjust:inherit;font-kerning:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-language-override:inherit;line-height:inherit;letter-spacing:inherit;font-weight:600;text-decoration-line:underline;text-decoration-thickness:initial;text-decoration-style:initial;text-decoration-color:var(--Link-underlineColor);text-underline-offset:8px;display:flex;-webkit-box-align:center;align-items:center;cursor:pointer;color:rgb(0,0,0)}
+.ua-auth-dialog .mui-15e59ko:hover{text-decoration-color:inherit}
+.ua-auth-dialog .mui-e5z02e{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.ua-auth-dialog .mui-12954g3{max-width:100%;font-family:Raleway,"Raleway Fallback";font-size:0.8125rem;display:inline-flex;-webkit-box-align:center;align-items:center;-webkit-box-pack:center;justify-content:center;color:rgb(0,0,0);border-radius:16px;white-space:nowrap;transition:background-color 300ms cubic-bezier(0.4,0,0.2,1),box-shadow 300ms cubic-bezier(0.4,0,0.2,1);cursor:unset;outline:0px;text-decoration:none;padding:0px;vertical-align:middle;box-sizing:border-box;height:24px;background-color:transparent;border:1px solid rgb(189,189,189)}
+.ua-auth-dialog .mui-12954g3.Mui-disabled{opacity:0.38;pointer-events:none}
+.ua-auth-dialog .mui-12954g3 .MuiChip-avatar{margin-left:5px;margin-right:-6px;width:24px;height:24px;color:rgb(97,97,97);font-size:0.75rem}
+.ua-auth-dialog .mui-12954g3 .MuiChip-avatarColorPrimary{color:rgb(32,33,48);background-color:rgb(11,48,178)}
+.ua-auth-dialog .mui-12954g3 .MuiChip-avatarColorSecondary{color:rgba(0,0,0,0.87);background-color:rgb(165,167,169)}
+.ua-auth-dialog .mui-12954g3 .MuiChip-avatarSmall{margin-left:4px;margin-right:-4px;width:18px;height:18px;font-size:0.625rem}
+.ua-auth-dialog .mui-12954g3 .MuiChip-icon{margin-left:5px;margin-right:-6px}
+.ua-auth-dialog .mui-12954g3 .MuiChip-deleteIcon{-webkit-tap-highlight-color:transparent;color:rgba(0,0,0,0.26);font-size:22px;cursor:pointer;margin:0px 5px 0px -6px}
+.ua-auth-dialog .mui-12954g3 .MuiChip-deleteIcon:hover{color:rgba(0,0,0,0.4)}
+.ua-auth-dialog .mui-12954g3 .MuiChip-icon{font-size:18px;margin-left:4px;margin-right:-4px}
+.ua-auth-dialog .mui-12954g3 .MuiChip-deleteIcon{font-size:16px;margin-right:4px;margin-left:-4px}
+.ua-auth-dialog .mui-12954g3 .MuiChip-icon{color:rgb(97,97,97)}
+.ua-auth-dialog .mui-12954g3.MuiChip-clickable:hover{background-color:rgba(0,0,0,0.04)}
+.ua-auth-dialog .mui-12954g3.Mui-focusVisible{background-color:rgba(0,0,0,0.12)}
+.ua-auth-dialog .mui-12954g3 .MuiChip-avatar{margin-left:4px}
+.ua-auth-dialog .mui-12954g3 .MuiChip-avatarSmall{margin-left:2px}
+.ua-auth-dialog .mui-12954g3 .MuiChip-icon{margin-left:4px}
+.ua-auth-dialog .mui-12954g3 .MuiChip-iconSmall{margin-left:2px}
+.ua-auth-dialog .mui-12954g3 .MuiChip-deleteIcon{margin-right:5px}
+.ua-auth-dialog .mui-12954g3 .MuiChip-deleteIconSmall{margin-right:3px}
+.ua-auth-dialog .mui-d6wmh0{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-left:7px;padding-right:7px}
+.ua-auth-dialog .mui-171onha{display:flex;-webkit-box-align:center;align-items:center;gap:4px}
+.ua-auth-dialog .mui-95svsh{margin-top:3px;cursor:pointer}
+.ua-auth-dialog .mui-1h8npk8{display:flex;-webkit-box-align:center;align-items:center;background-color:transparent;width:20px;height:20px}
+.ua-auth-dialog .mui-1h8npk8>svg{width:20px;height:20px}
+.ua-auth-dialog .mui-1h8npk8>svg path{width:20px;height:20px;stroke:rgb(0,0,0)}
+.ua-auth-dialog .mui-4ls5kn{display:inline-flex;-webkit-box-align:center;cursor:pointer;vertical-align:middle;-webkit-tap-highlight-color:transparent;align-items:flex-start;margin:0px}
+.ua-auth-dialog .mui-4ls5kn.Mui-disabled{cursor:default}
+.ua-auth-dialog .mui-4ls5kn .MuiFormControlLabel-label.Mui-disabled{color:rgb(66,66,66)}
+.ua-auth-dialog .mui-4ls5kn .MuiFormControlLabel-label{color:rgb(0,0,0);font-size:14px;line-height:17px}
+.ua-auth-dialog .mui-fsj57t{display:inline-flex;-webkit-box-align:center;align-items:center;-webkit-box-pack:center;justify-content:center;box-sizing:border-box;-webkit-tap-highlight-color:transparent;background-color:transparent;outline:0px;border:0px;margin:0px 8px 0px 0px;cursor:pointer;user-select:none;vertical-align:middle;appearance:none;text-decoration:none;border-radius:50%;color:rgb(255,255,255);position:relative;padding:3px}
+.ua-auth-dialog .mui-fsj57t.Mui-disabled{pointer-events:none;cursor:default}
+@media print{.ua-auth-dialog .mui-fsj57t{print-color-adjust:exact}}
+.ua-auth-dialog .MuiRadioGroup-root .mui-fsj57t.MuiPaper-root{background-color:transparent;border-radius:8px;transition:0.3s;cursor:pointer;border:1px solid rgba(0,0,0,0.12)}
+.ua-auth-dialog .MuiRadioGroup-root .mui-fsj57t.MuiPaper-root:hover:not(.Mui-disabled){border-color:rgb(0,0,0);background-color:rgb(246,246,246)}
+.ua-auth-dialog .MuiRadioGroup-root .mui-fsj57t.MuiPaper-root.Mui-checked,.ua-auth-dialog .MuiRadioGroup-root .mui-fsj57t.MuiPaper-root.Mui-selected,.ua-auth-dialog .MuiRadioGroup-root .mui-fsj57t.MuiPaper-root[aria-pressed="true"],.ua-auth-dialog .MuiRadioGroup-root .mui-fsj57t.MuiPaper-root[aria-checked="true"]{background-color:rgb(0,0,0);border:1px solid rgb(0,0,0)}
+.ua-auth-dialog .MuiRadioGroup-root .mui-fsj57t.Mui-disabled{border:1px solid rgb(0,0,0)}
+.ua-auth-dialog .MuiRadioGroup-root .mui-fsj57t.Mui-disabled *{color:rgb(0,0,0);opacity:0.7}
+.ua-auth-dialog .mui-fsj57t:hover{background-color:rgba(17,69,255,0.04)}
+.ua-auth-dialog .mui-fsj57t.Mui-checked,.ua-auth-dialog .mui-fsj57t.MuiCheckbox-indeterminate{color:rgb(17,69,255)}
+.ua-auth-dialog .mui-fsj57t.Mui-disabled{color:rgba(0,0,0,0.26)}
+@media (hover:none){.ua-auth-dialog .mui-fsj57t:hover{background-color:transparent}}
+.ua-auth-dialog .mui-j8yymo{cursor:inherit;position:absolute;opacity:0;width:100%;height:100%;top:0px;left:0px;margin:0px;padding:0px;z-index:1}
+.ua-auth-dialog .mui-14pu7gh{font-size:small;user-select:none;display:inline-block;flex-shrink:0}
+.ua-auth-dialog .mui-t7lisi{margin:0px;font-weight:500;font-size:16px;line-height:19px;font-family:Raleway,"Raleway Fallback"}
+.ua-auth-dialog .mui-6mto9d{margin:0px;font-style:inherit;font-variant:inherit;font-stretch:inherit;font-family:inherit;font-optical-sizing:inherit;font-size-adjust:inherit;font-kerning:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-language-override:inherit;line-height:inherit;letter-spacing:inherit;text-decoration:underline;-webkit-box-align:center;align-items:center;cursor:pointer;color:inherit;display:inline;font-size:inherit;text-underline-offset:1.5px;font-weight:600}
+.ua-auth-dialog .mui-6mto9d:hover{text-decoration-color:inherit}
+.ua-auth-dialog .mui-16r3f1t{display:flex;flex-direction:row;-webkit-box-pack:center;justify-content:center}
+.ua-auth-dialog .mui-16r3f1t>:not(style):not(style){margin:0px}
+.ua-auth-dialog .mui-16r3f1t>:not(style)~:not(style){margin-left:16px}
+.ua-auth-dialog .mui-16hapcb{margin:0px;font-size:16px;line-height:19px;font-family:Raleway,"Raleway Fallback";font-weight:600}
+.ua-rules { position: relative; }
+.ua-rules > button { cursor: pointer; }
+.ua-rules-menu { position: absolute; z-index: 1200; left: 50%; top: 100%; transform: translateX(-50%); width: 300px; max-width: min(300px, calc(100vw - 32px)); padding-top: 20px; }
+.ua-rules-menu[hidden], .ua-back-top[hidden], .ua-service-menu[hidden] { display: none; }
+.ua-rules-menu ul { list-style: none; margin: 0; padding: 8px 0; border-radius: 0; background: #ededed; color: #000; }
+.ua-rules-menu a, .ua-rules-menu button { display: flex; align-items: center; padding: 6px 16px; width: 100%; min-height: 48px; border: 0; border-radius: 0; background: transparent; color: #000; font: 500 16px/19px Raleway, sans-serif; text-decoration: none; text-align: left; white-space: normal; cursor: pointer; }
+.ua-rules-menu :is(a,button):is(:hover,:focus-visible) { background: #0000000a; }
+@media (min-width: 400px) {
+  .ua-rules-menu a, .ua-rules-menu button { min-height: auto; }
+}
+.ua-auth-dialog { padding: 0; border: 0; overflow: auto; max-width: calc(100% - 64px); max-height: calc(100% - 64px); background: transparent; color: #000; border-radius: 8px; }
+.ua-auth-dialog::backdrop { background: #0008; }
+.ua-auth-dialog > .MuiPaper-root { margin: 0; width: 100%; min-width: 0; max-width: 100%; max-height: none; }
+.ua-auth-dialog input[readonly] { cursor: default; }
+.ua-back-top { position: fixed; right: 20px; bottom: 120px; z-index: 9; display: grid; place-items: center; width: 68px; height: 68px; padding: 16px; border: 0; border-radius: 50%; background: #1145ff; color: #fff; cursor: pointer; }
+.ua-back-top:hover { background: #424242; }
+@media (min-width: 600px) { .ua-back-top { right: 40px; } }
+.ua-back-top svg { width: 36px; height: 36px; }
+.ua-service-menu { position: fixed; z-index: 1450; max-height: min(440px, 60vh); overflow: auto; padding: 8px 0; border-radius: 8px; background: #f6f6f6; color: #000; box-shadow: 0 4px 12px #0003; }
+.ua-service-menu input { display: block; width: calc(100% - 24px); margin: 2px 12px 8px; padding: 7px 10px; border: 1px solid #111; border-radius: 7px; background: white; color: inherit; font: inherit; }
+.ua-service-menu button { display: flex; align-items: center; gap: 8px; width: 100%; padding: 8px 16px; border: 0; border-radius: 0; background: transparent; color: inherit; font: 500 16px/23px Raleway, sans-serif; text-align: left; cursor: pointer; }
+.ua-service-menu button:is(:hover,:focus-visible,[aria-selected="true"]) { background: #1145ff14; }
+.ua-service-menu img { width: 24px; height: 24px; border-radius: 50%; flex: none; }
+.ua-service-empty { padding: 8px 16px; }
+.ua-service-select { cursor: pointer; }
+
+.ua-auth-dialog { width: min(400px, calc(100% - 64px)); margin: auto; }
