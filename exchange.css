@@ -1,0 +1,233 @@
+/* Currency controls shared by the homepage and direction pages. */
+.exchange-picker[hidden],
+.exchange-validation[hidden],
+.exchange-range-trigger[hidden] {
+  display: none;
+}
+
+.exchange-picker {
+  position: fixed;
+  z-index: 1450;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #f6f6f6;
+  color: #000;
+  box-shadow: 0 2px 6px #0003;
+}
+
+.exchange-picker-dialog {
+  position: fixed;
+  inset: auto 0 0;
+  width: 100%;
+  max-width: none;
+  height: 95dvh;
+  max-height: 100dvh;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 8px 8px 0 0;
+  background: #f6f6f6;
+  color: #000;
+}
+
+.exchange-picker-dialog::backdrop,
+.exchange-tiers::backdrop {
+  background: #0008;
+}
+
+.exchange-picker[data-mobile="true"] {
+  position: static;
+  height: 100%;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.exchange-picker-search,
+.exchange-picker-close {
+  display: none;
+}
+
+.exchange-picker[data-mobile="true"] .exchange-picker-close {
+  display: block;
+  align-self: flex-end;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  margin: 0 0 12px;
+  border: 0;
+  background: transparent;
+  color: #000;
+  font: 28px/1 Arial, sans-serif;
+  cursor: pointer;
+}
+
+.exchange-picker[data-mobile="true"] .exchange-picker-search {
+  display: block;
+  min-height: 38px;
+  margin: 8px 16px 16px;
+  padding: 8px 12px;
+  border: 1px solid #000;
+  border-radius: 8px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+}
+
+.exchange-picker-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  flex-shrink: 0;
+  padding: 12px 16px;
+}
+
+.exchange-picker[data-mobile="true"] .exchange-picker-categories {
+  padding: 8px 16px 20px;
+}
+
+.exchange-picker-category {
+  padding: 5px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: #859bfa;
+  color: #fff;
+  font-weight: 500;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 22px;
+  cursor: pointer;
+}
+
+.exchange-picker-category[aria-pressed="true"] {
+  background: #1145ff;
+}
+
+.exchange-picker-list {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.exchange-picker-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 48px;
+  padding: 8px 16px;
+  border: 0;
+  border-bottom: 1px solid #d5d5d5;
+  background: transparent;
+  color: #000;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.exchange-picker-option:is(:hover, :focus-visible, .is-focused, [aria-selected="true"]) {
+  background: #e3e7f7;
+}
+
+.exchange-picker-option img,
+.exchange-field-icon,
+.exchange-mobile-value img {
+  flex: none;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.exchange-field-icon {
+  margin-right: 8px;
+}
+
+.exchange-mobile-value {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.exchange-picker-empty {
+  padding: 16px;
+}
+
+.exchange-validation {
+  display: block;
+  color: #b31b1b;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.exchange-inline-limits {
+  display: flex;
+  gap: 14px;
+  margin-top: 6px;
+  font-size: 12px;
+}
+
+.exchange-inline-rate {
+  margin: 8px 0 0;
+  text-align: center;
+}
+
+.exchange-range-trigger {
+  padding: 3px 8px;
+  border: 1px solid #8497ff;
+  border-radius: 8px;
+  background: transparent;
+  color: #000;
+  font: inherit;
+  cursor: pointer;
+}
+
+.exchange-tiers {
+  width: min(460px, calc(100vw - 32px));
+  padding: 24px;
+  border: 0;
+  border-radius: 12px;
+  background: #f6f6f6;
+  color: #000;
+}
+
+.exchange-tiers h2 {
+  margin: 0 0 16px;
+  font-size: 22px;
+}
+
+.exchange-tier {
+  display: grid;
+  gap: 4px;
+  padding: 12px;
+  border-radius: 8px;
+}
+
+.exchange-tier.is-current {
+  background: #e3e7f7;
+}
+
+.exchange-tier-close {
+  display: block;
+  min-width: 80px;
+  padding: 8px 16px;
+  margin: 12px 0 0 auto;
+  border: 0;
+  border-radius: 8px;
+  background: #1145ff;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.exchange-copy-toast {
+  position: absolute;
+  top: 10px;
+  right: 48px;
+  z-index: 1;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: #1145ff;
+  color: #fff;
+  font-size: 13px;
+}
