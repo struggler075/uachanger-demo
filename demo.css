@@ -362,3 +362,44 @@ div:has(> .demo-banners) {
     }
   }
 }
+
+/* Mobile currency selectors use the original compact control. */
+.mui-tlq56y { appearance: none; user-select: none; cursor: pointer; border-radius: 4px; font-style: inherit; font-variant: inherit; font-weight: inherit; font-stretch: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; letter-spacing: inherit; color: currentcolor; border: 0px; box-sizing: content-box; background: none; margin: 0px; -webkit-tap-highlight-color: transparent; display: block; min-width: 0px; width: 100%; animation-name: mui-auto-fill-cancel; animation-duration: 10ms; padding: 13px 30px; font-size: 16px; height: inherit; }
+.mui-tlq56y:focus { border-radius: 0px; }
+.mui-tlq56y.Mui-disabled { cursor: default; }
+.mui-tlq56y[multiple] { height: auto; }
+.mui-tlq56y:not([multiple]) option, .mui-tlq56y:not([multiple]) optgroup { background-color: rgb(246, 246, 246); }
+.mui-tlq56y:focus { border-radius: 4px; }
+.mui-tlq56y.mui-tlq56y.mui-tlq56y { padding-right: 32px; }
+.mui-tlq56y.MuiSelect-select { height: auto; min-height: 1.4375em; text-overflow: ellipsis; white-space: nowrap; overflow: hidden; }
+.mui-tlq56y::-webkit-input-placeholder { color: currentcolor; opacity: 0.42; transition: opacity 200ms cubic-bezier(0.4, 0, 0.2, 1); }
+.mui-tlq56y:focus { outline: 0px; }
+.mui-tlq56y:invalid { box-shadow: none; }
+.mui-tlq56y::-webkit-search-decoration { appearance: none; }
+label[data-shrink="false"] + .MuiInputBase-formControl .mui-tlq56y::-webkit-input-placeholder { opacity: 0 !important; }
+label[data-shrink="false"] + .MuiInputBase-formControl .mui-tlq56y:focus::-webkit-input-placeholder { opacity: 0.42; }
+.mui-tlq56y.Mui-disabled { opacity: 1; -webkit-text-fill-color: rgb(66, 66, 66); }
+.mui-tlq56y:-webkit-autofill { animation-duration: 5000s; animation-name: mui-auto-fill; }
+.mui-147e5lo { bottom: 0px; left: 0px; position: absolute; opacity: 0; pointer-events: none; width: 100%; box-sizing: border-box; }
+.mui-1l3b12y { user-select: none; width: 1em; height: 1em; display: inline-block; flex-shrink: 0; transition: fill 200ms cubic-bezier(0.4, 0, 0.2, 1); fill: currentcolor; font-size: 1.5rem; position: absolute; top: calc(50% - 0.5em); pointer-events: none; color: rgba(0, 0, 0, 0.54); right: 7px; }
+.mui-1l3b12y.Mui-disabled { color: rgba(0, 0, 0, 0.26); }
+.mui-16c882l { position: fixed; inset: auto 0px 0px; z-index: 1199; }
+
+.demo-reviews .swiper-slide > .MuiPaper-root {
+  width: 100%;
+  min-width: 0;
+}
+
+.mui-13w04cp.demo-mobile-calculator {
+  display: none;
+}
+
+@media (max-width: 599px) {
+  .mui-13w04cp.demo-desktop-calculator {
+    display: none;
+  }
+
+  .mui-13w04cp.demo-mobile-calculator {
+    display: flex;
+  }
+}
