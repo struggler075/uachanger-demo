@@ -57,7 +57,7 @@
       const nextMode=mode==='login'?'register':'login';
       const next=(reference[locale].titles[nextMode]||words[locale][nextMode]).trim();
       for(const item of dialog.querySelectorAll('a,button,span,p')){
-        if(item.children.length||item.closest('[data-visual-auth]')||item.textContent.trim()!==next)continue;
+        if(item.children.length||item.textContent.trim()!==next)continue;
         if(item.tagName!=='BUTTON'){
           item.setAttribute('role','button');
           item.tabIndex=0;
@@ -89,11 +89,7 @@
           const item=element('li');
           const link=element(onePage?'button':'a','',label);
           if(onePage){
-            link.addEventListener('click',()=>{
-              close();
-              const demo=header.closest('.demo-page')?.querySelector('[data-demo-status]');
-              if(demo?.showPopover)demo.showPopover();
-            });
+            link.addEventListener('click',()=>close());
           }else{
             link.href=new URL(path.replace(/^\//,'').replace(/\/$/,'')+'/index.html',base);
           }
