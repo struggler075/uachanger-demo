@@ -1,0 +1,324 @@
+
+/* Native controls for the offline presentation */
+.demo-language,
+.demo-mobile-menu {
+  position: relative;
+}
+
+.demo-language > summary,
+.demo-mobile-menu > summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.demo-language > summary::-webkit-details-marker,
+.demo-mobile-menu > summary::-webkit-details-marker {
+  display: none;
+}
+
+.demo-language-options {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 3;
+  min-width: max-content;
+  padding: 6px 0;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 3px 14px #0003;
+}
+
+.demo-language-options a {
+  display: block;
+  padding: 8px 16px;
+  color: #141414;
+  text-decoration: none;
+}
+
+.demo-language-options a:hover,
+.demo-language-options a:focus-visible,
+.demo-language-options a[aria-current="page"] {
+  background: #edf2ff;
+  color: #1145ff;
+}
+
+.demo-mobile-menu[open] > summary {
+  z-index: 2;
+}
+
+.demo-mobile-menu .demo-drawer {
+  position: fixed;
+  inset: 64px 0 0 auto;
+  width: min(100vw, 420px);
+  max-height: calc(100dvh - 64px);
+  height: auto;
+  overflow-y: auto;
+  background: #fff;
+  box-shadow: 0 6px 24px #0003;
+}
+
+.demo-drawer .demo-language-options {
+  right: auto;
+  left: 0;
+}
+
+#demo-cookie-dismiss {
+  position: fixed;
+  inset: 0 auto auto 0;
+}
+
+#demo-cookie-dismiss:target ~ .mui-1ivwgbg {
+  display: none;
+}
+
+.demo-status {
+  width: min(360px, calc(100vw - 32px));
+  padding: 24px;
+  border: 0;
+  border-radius: 12px;
+  background: #fff;
+  color: #111;
+  box-shadow: 0 8px 32px #0005;
+  font: inherit;
+}
+
+.demo-status button {
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: #1145ff;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+
+.site-rules {
+  position: relative;
+}
+
+.site-rules > summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.site-rules > summary::-webkit-details-marker {
+  display: none;
+}
+
+.site-rules-options {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 4;
+  width: max-content;
+  max-width: min(320px, 85vw);
+  padding: 6px 0;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 3px 14px #0003;
+}
+
+.site-rules-options a {
+  display: block;
+  padding: 8px 14px;
+  color: #141414;
+  text-decoration: none;
+}
+
+.site-rules-options a:is(:hover, :focus-visible) {
+  background: #edf2ff;
+  color: #1145ff;
+}
+
+.swiper.demo-carousel {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+.swiper.demo-carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.demo-carousel .swiper-slide {
+  scroll-snap-align: start;
+}
+
+.demo-banners .swiper-slide {
+  flex: 0 0 100%;
+}
+
+.demo-banners .swiper-slide img {
+  width: 100%;
+}
+
+.demo-reviews .swiper-wrapper,
+.demo-partners .swiper-wrapper {
+  gap: 24px;
+}
+
+.demo-popular .swiper-wrapper {
+  gap: 8px;
+}
+
+.demo-reviews .swiper-slide {
+  flex: 0 0 calc((100% - 48px) / 3);
+}
+
+.demo-partners .swiper-slide {
+  flex: 0 0 150px;
+}
+
+.demo-carousel-frame {
+  position: relative;
+  min-width: 0;
+}
+
+.demo-carousel-fallback {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding-top: 6px;
+  font-size: .75rem;
+}
+
+.demo-carousel-fallback a {
+  color: currentColor;
+  text-decoration: none;
+}
+
+@supports selector(::scroll-button(left)) {
+  .demo-banners {
+    anchor-name: --banner-track;
+  }
+
+  .demo-partners {
+    anchor-name: --partner-track;
+  }
+
+  .demo-carousel-frame .demo-carousel-fallback {
+    display: none;
+  }
+
+  .demo-carousel-frame .demo-carousel::scroll-button(left),
+  .demo-carousel-frame .demo-carousel::scroll-button(right) {
+    position: absolute;
+    top: anchor(center);
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 34px;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: #fff;
+    font: 28px/1 Arial, sans-serif;
+    text-shadow: 0 1px 5px #000;
+    transform: translateY(-50%);
+    cursor: pointer;
+  }
+
+  .demo-frame-banners .demo-carousel::scroll-button(left),
+  .demo-frame-banners .demo-carousel::scroll-button(right) {
+    position-anchor: --banner-track;
+  }
+
+  .demo-frame-partners .demo-carousel::scroll-button(left),
+  .demo-frame-partners .demo-carousel::scroll-button(right) {
+    position-anchor: --partner-track;
+    background: #f5f6f7;
+    color: #1145ff;
+    text-shadow: none;
+  }
+
+  .demo-carousel-frame .demo-carousel::scroll-button(left) {
+    left: calc(anchor(left) + 4px);
+    content: "‹" / attr(data-previous);
+  }
+
+  .demo-carousel-frame .demo-carousel::scroll-button(right) {
+    right: calc(anchor(right) + 4px);
+    content: "›" / attr(data-next);
+  }
+
+  .demo-carousel-frame .demo-carousel::scroll-button(*):disabled {
+    opacity: .3;
+    cursor: default;
+  }
+
+  .demo-frame-partners:not(:hover):not(:focus-within) .demo-carousel::scroll-button(*) {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 899px) {
+  .demo-reviews .swiper-slide {
+    flex-basis: calc((100% - 24px) / 2);
+  }
+}
+
+@media (max-width: 599px) {
+  .demo-reviews .swiper-slide {
+    flex-basis: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .swiper.demo-carousel {
+    scroll-behavior: auto;
+  }
+}
+.swiper.demo-carousel {
+  touch-action: auto;
+  overscroll-behavior-x: contain;
+}
+
+.demo-carousel img {
+  -webkit-user-drag: none;
+}
+
+.demo-mobile-calculator {
+  display: none;
+}
+
+@media (max-width: 899px) {
+  .demo-desktop-calculator {
+    display: none;
+  }
+
+  .demo-mobile-calculator {
+    display: flex;
+  }
+}
+
+.demo-faq > summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.demo-faq > summary::-webkit-details-marker {
+  display: none;
+}
+
+.demo-faq[open] .MuiAccordionSummary-expandIconWrapper {
+  transform: rotate(180deg);
+}
+
+@media (min-width: 600px) {
+  .demo-frame-partners .demo-carousel::scroll-button(*) {
+    transition: opacity .16s ease;
+  }
+}
+
+.demo-banners .swiper-wrapper {
+  gap: 50px;
+}
+
+.demo-partners .swiper-wrapper {
+  gap: 48px;
+}
