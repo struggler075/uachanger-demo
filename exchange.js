@@ -192,7 +192,9 @@
       });
       this.closeButton = element('button', 'exchange-picker-close', '×');
       this.closeButton.addEventListener('click', () => this.close());
+      const searchBox = element('div', 'exchange-picker-search-box');
       this.search = element('input', 'exchange-picker-search');
+      searchBox.append(this.search);
       this.search.type = 'search';
       this.search.addEventListener('input', () => this.filter(this.search.value));
       this.search.addEventListener('keydown', event => this.handleKey(event));
@@ -200,7 +202,7 @@
       this.list = element('div', 'exchange-picker-list');
       this.list.id = 'exchange-currencies';
       this.list.setAttribute('role', 'listbox');
-      this.panel.append(this.closeButton, this.search, this.categories, this.list);
+      this.panel.append(this.closeButton, searchBox, this.categories, this.list);
       document.body.append(this.panel, this.dialog);
       document.addEventListener('pointerdown', event => {
         if (this.active && !this.mobile && !this.panel.contains(event.target) && !this.active.field.contains(event.target)) this.close();
