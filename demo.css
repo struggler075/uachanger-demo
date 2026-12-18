@@ -1,0 +1,202 @@
+
+/* Native controls for the offline presentation */
+.demo-language,
+.demo-mobile-menu {
+  position: relative;
+}
+
+.demo-language > summary,
+.demo-mobile-menu > summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.demo-language > summary::-webkit-details-marker,
+.demo-mobile-menu > summary::-webkit-details-marker {
+  display: none;
+}
+
+.demo-language-options {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 3;
+  min-width: max-content;
+  padding: 6px 0;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 3px 14px #0003;
+}
+
+.demo-language-options a {
+  display: block;
+  padding: 8px 16px;
+  color: #141414;
+  text-decoration: none;
+}
+
+.demo-language-options a:hover,
+.demo-language-options a:focus-visible,
+.demo-language-options a[aria-current="page"] {
+  background: #edf2ff;
+  color: #1145ff;
+}
+
+.demo-mobile-menu[open] > summary {
+  z-index: 2;
+}
+
+.demo-mobile-menu .demo-drawer {
+  position: fixed;
+  inset: 64px 0 0 auto;
+  width: min(100vw, 420px);
+  max-height: calc(100dvh - 64px);
+  height: auto;
+  overflow-y: auto;
+  background: #fff;
+  box-shadow: 0 6px 24px #0003;
+}
+
+.demo-drawer .demo-language-options {
+  right: auto;
+  left: 0;
+}
+
+#demo-cookie-dismiss {
+  position: fixed;
+  inset: 0 auto auto 0;
+}
+
+#demo-cookie-dismiss:target ~ .mui-1ivwgbg {
+  display: none;
+}
+
+.demo-status {
+  width: min(360px, calc(100vw - 32px));
+  padding: 24px;
+  border: 0;
+  border-radius: 12px;
+  background: #fff;
+  color: #111;
+  box-shadow: 0 8px 32px #0005;
+  font: inherit;
+}
+
+.demo-status button {
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: #1145ff;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* The original rails use Swiper. Native scrolling keeps them usable offline. */
+.swiper.demo-banners,
+.swiper.demo-popular,
+.swiper.demo-reviews,
+.swiper.demo-partners {
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.swiper.demo-banners::-webkit-scrollbar,
+.swiper.demo-popular::-webkit-scrollbar,
+.swiper.demo-reviews::-webkit-scrollbar,
+.swiper.demo-partners::-webkit-scrollbar {
+  display: none;
+}
+
+.demo-banners .swiper-slide,
+.demo-popular .swiper-slide,
+.demo-reviews .swiper-slide,
+.demo-partners .swiper-slide {
+  scroll-snap-align: start;
+}
+
+.demo-banners .swiper-slide {
+  flex: 0 0 100%;
+}
+
+.demo-banners .swiper-slide img {
+  width: 100%;
+}
+
+.demo-banners:has(.swiper-slide:target) .swiper-slide:not(:target) {
+  display: none;
+}
+
+.demo-banner-controls {
+  position: absolute;
+  z-index: 1;
+  inset: 0 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.demo-banner-controls a {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  color: #fff;
+  text-decoration: none;
+  font: 28px/1 Arial, sans-serif;
+  text-shadow: 0 1px 5px #000;
+  pointer-events: auto;
+}
+
+.demo-banner-controls .demo-banner-link {
+  display: none;
+}
+
+.demo-reviews .swiper-wrapper,
+.demo-partners .swiper-wrapper {
+  gap: 24px;
+}
+
+.demo-popular .swiper-wrapper {
+  gap: 8px;
+}
+
+.demo-reviews .swiper-slide {
+  flex-basis: calc((100% - 48px) / 3);
+}
+
+@media (max-width: 899px) {
+  .demo-reviews .swiper-slide {
+    flex-basis: calc((100% - 24px) / 2);
+  }
+}
+
+@media (max-width: 599px) {
+  .demo-reviews .swiper-slide {
+    flex-basis: 100%;
+  }
+}
+
+/* Keep the banner navigation centered on its own carousel. */
+div:has(> .demo-banners) {
+  position: relative;
+}
+
+.demo-banner-controls {
+  inset: 0 12px;
+}
+
+.demo-banner-controls > [data-banner] {
+  display: none;
+  width: 100%;
+  justify-content: space-between;
+}
+
+div:has(> .demo-banners):not(:has(.swiper-slide:target)) [data-banner="1"],
+div:has(> .demo-banners #demo-banner-1:target) [data-banner="1"],
+div:has(> .demo-banners #demo-banner-2:target) [data-banner="2"],
+div:has(> .demo-banners #demo-banner-3:target) [data-banner="3"] {
+  display: flex;
+}
