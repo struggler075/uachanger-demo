@@ -124,8 +124,7 @@
   width: 100%;
 }
 
-.demo-reviews .swiper-wrapper,
-.demo-partners .swiper-wrapper {
+.demo-reviews .swiper-wrapper {
   gap: 24px;
 }
 
@@ -289,6 +288,76 @@ div:has(> .demo-banners) {
 
   @media (prefers-reduced-motion: reduce) {
     .swiper.demo-banners {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* The partner carousel keeps the original fixed logo width and spacing. */
+.swiper.demo-partners {
+  touch-action: auto;
+  overscroll-behavior-x: contain;
+}
+
+.demo-partners .swiper-wrapper {
+  gap: 48px;
+}
+
+.demo-partners .swiper-slide {
+  flex: 0 0 150px;
+}
+
+.demo-partners img {
+  -webkit-user-drag: none;
+}
+
+@supports selector(::scroll-button(right)) and (anchor-name: --demo-partners) {
+  div:has(> .demo-partners) {
+    position: relative;
+  }
+
+  .swiper.demo-partners {
+    anchor-name: --demo-partners;
+    scroll-behavior: smooth;
+  }
+
+  .demo-partners::scroll-button(left),
+  .demo-partners::scroll-button(right) {
+    position: absolute;
+    position-anchor: --demo-partners;
+    top: anchor(center);
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 34px;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: #f5f6f7;
+    color: #1145ff;
+    font: 28px/1 Arial, sans-serif;
+    transform: translateY(-50%);
+    cursor: pointer;
+  }
+
+  .demo-partners::scroll-button(left) {
+    left: calc(anchor(left) + 4px);
+    content: "‹" / attr(data-previous);
+  }
+
+  .demo-partners::scroll-button(right) {
+    right: calc(anchor(right) + 4px);
+    content: "›" / attr(data-next);
+  }
+
+  div:has(> .demo-partners):not(:hover):not(:focus-within) .demo-partners::scroll-button(*),
+  .demo-partners::scroll-button(*):disabled {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .swiper.demo-partners {
       scroll-behavior: auto;
     }
   }
