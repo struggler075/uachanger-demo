@@ -52,7 +52,7 @@
   function currency(raw) {
     const properties = raw.properties;
     return {
-      id: properties.shorthand,
+      id: properties.shorthand.toUpperCase(),
       unit: properties.base_currency || properties.shorthand,
       image: properties.icon_path,
       names: Object.fromEntries((raw.langs || []).map(item => [item.properties.lang, item.properties.name])),
@@ -398,6 +398,7 @@
   const widgets = [];
   let activePair;
   let activeGiving;
+  const directionRoute = /\/exchange\/[\w.-]+-to-[\w.-]+(?:\/|$)/i.test(location.pathname);
 
   class ExchangeWidget {
     constructor(root, defaultPair) {
@@ -476,10 +477,10 @@
       if (!this.ready) {
         const [from,to] = activePair || this.defaultPair;
         if (activeGiving) this.amounts[0].value = activeGiving;
-        this.ready = this.load(from,to,true).catch(()=>this.showUnavailable());
+        this.ready = this.load(from,to,!directionRoute).catch(()=>this.showUnavailable());
       } else if (activePair && (this.selected[0]?.id!==activePair[0] || this.selected[1]?.id!==activePair[1])) {
         this.amounts[0].value = activeGiving || this.amounts[0].value;
-        this.ready = this.load(...activePair,true).catch(()=>this.showUnavailable());
+        this.ready = this.load(...activePair,!directionRoute).catch(()=>this.showUnavailable());
       } else if (activeGiving && this.amounts[0].value!==activeGiving) {
         this.amounts[0].value = activeGiving;
         this.quote(0,false);
@@ -494,12 +495,12 @@
       try {
         const table=await directions(from,this.lang);
         if (token!==this.revision) return;
+        this.table=table;
         const match=table.data.find(pair=>pair.to.id===to);
         if (!match && !autoChoose) {
           this.showUnavailable();
           return;
         }
-        this.table=table;
         this.pair=match || table.data[0];
         if (!this.pair) {
           this.showUnavailable();
@@ -519,13 +520,28 @@
       if (side===0) {
         this.ready=this.load(item.id,this.selected[1]?.id,true);
         await this.ready;
+        await this.openDirection();
       } else {
         const pair=this.table.data.find(row=>row.to.id===item.id);
         if (pair) {
           this.pair=pair;
           this.apply(pair);
+          await this.openDirection();
         }
       }
+    }
+
+    async openDirection() {
+      if (!directionRoute || !this.pair) return;
+      const [from,to]=this.selected.map(item=>item.id);
+      if (pagePair().join('|')===from+'|'+to) return;
+      const current=await snapshot().catch(()=>null);
+      if (!current?.pairs[from]?.some(row=>row[0]===to)) return;
+      const prefix=this.lang==='en'?'':this.lang+'/';
+      const path=prefix+'exchange/'+from.toLowerCase()+'-to-'+to.toLowerCase()+'/index.html';
+      const link=new URL(path,base);
+      if (activeGiving) link.searchParams.set('amount',activeGiving);
+      location.assign(link);
     }
 
     async copyLink(button) {
@@ -636,11 +652,17 @@
   }
 
   function pagePair() {
+    const pair=location.pathname.match(/\/exchange\/([\w.-]+)-to-([\w.-]+)(?:\/|$)/i);
+    if (pair) return pair.slice(1).map(code=>code.toUpperCase());
     const params=new URLSearchParams(location.search);
     const requested=[params.get('from'),params.get('to')];
-    if (requested.every(code=>code && /^[A-Z0-9._-]{1,48}$/i.test(code))) return requested.map(code=>code.toUpperCase());
-    const pair=location.pathname.match(/\/exchange\/([\w.-]+)-to-([\w.-]+)(?:\/|$)/i);
-    return pair ? pair.slice(1).map(code=>code.toUpperCase()) : ['USDTTRC20','CARDUSD'];
+    return requested.every(code=>code && /^[A-Z0-9._-]{1,48}$/i.test(code))
+      ? requested.map(code=>code.toUpperCase()) : ['USDTTRC20','CARDUSD'];
+  }
+
+  const requestedAmount = new URLSearchParams(location.search).get('amount');
+  if (requestedAmount && /^\d{1,15}(?:\.\d{1,12})?$/.test(requestedAmount)) {
+    activeGiving = requestedAmount;
   }
 
   async function refreshPopular() {
