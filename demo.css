@@ -124,36 +124,6 @@
   width: 100%;
 }
 
-.demo-banners:has(.swiper-slide:target) .swiper-slide:not(:target) {
-  display: none;
-}
-
-.demo-banner-controls {
-  position: absolute;
-  z-index: 1;
-  inset: 0 6px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  pointer-events: none;
-}
-
-.demo-banner-controls a {
-  display: grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  color: #fff;
-  text-decoration: none;
-  font: 28px/1 Arial, sans-serif;
-  text-shadow: 0 1px 5px #000;
-  pointer-events: auto;
-}
-
-.demo-banner-controls .demo-banner-link {
-  display: none;
-}
-
 .demo-reviews .swiper-wrapper,
 .demo-partners .swiper-wrapper {
   gap: 24px;
@@ -179,28 +149,6 @@
   }
 }
 
-/* Keep the banner navigation centered on its own carousel. */
-div:has(> .demo-banners) {
-  position: relative;
-}
-
-.demo-banner-controls {
-  inset: 0 12px;
-}
-
-.demo-banner-controls > [data-banner] {
-  display: none;
-  width: 100%;
-  justify-content: space-between;
-}
-
-div:has(> .demo-banners):not(:has(.swiper-slide:target)) [data-banner="1"],
-div:has(> .demo-banners [data-demo-banner="1"]:target) [data-banner="1"],
-div:has(> .demo-banners [data-demo-banner="2"]:target) [data-banner="2"],
-div:has(> .demo-banners [data-demo-banner="3"]:target) [data-banner="3"] {
-  display: flex;
-}
-
 /* Each language is a section of this document. The active fragment also
    preserves the selected language while browsing banners or dismissing cookies. */
 .demo-page {
@@ -219,4 +167,129 @@ body:has(.demo-page:not(#lang-ru):target, .demo-page:not(#lang-ru) :target) #lan
 
 .demo-page a[aria-disabled="true"] {
   cursor: default;
+}
+
+
+/* Native banner controls scroll only the carousel. The radio controls are
+   available in browsers that do not support generated scroll buttons. */
+div:has(> .demo-banners) {
+  position: relative;
+}
+
+.swiper.demo-banners {
+  touch-action: auto;
+  overscroll-behavior-x: contain;
+}
+
+.demo-banners .swiper-wrapper {
+  gap: 50px;
+}
+
+.demo-banners img {
+  -webkit-user-drag: none;
+}
+
+.demo-banner-controls {
+  position: absolute;
+  z-index: 1;
+  inset: 0 8px;
+  display: grid;
+  align-items: center;
+  pointer-events: none;
+}
+
+.demo-banner-controls > [data-banner] {
+  display: none;
+  justify-content: space-between;
+}
+
+.demo-banner-choice {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+
+.demo-banner-controls label {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 34px;
+  color: #fff;
+  font: 28px/1 Arial, sans-serif;
+  text-shadow: 0 1px 5px #000;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.demo-banner-controls:focus-within label {
+  outline: 1px solid currentColor;
+  border-radius: 6px;
+}
+
+@supports not (selector(::scroll-button(right)) and (anchor-name: --demo-banner)) {
+  div:has(> .demo-banner-controls [data-slide="1"]:checked) .demo-banners [data-demo-banner]:not([data-demo-banner="1"]),
+  div:has(> .demo-banner-controls [data-slide="2"]:checked) .demo-banners [data-demo-banner]:not([data-demo-banner="2"]),
+  div:has(> .demo-banner-controls [data-slide="3"]:checked) .demo-banners [data-demo-banner]:not([data-demo-banner="3"]) {
+    display: none;
+  }
+
+  .demo-banner-controls:has([data-slide="1"]:checked) > [data-banner="1"],
+  .demo-banner-controls:has([data-slide="2"]:checked) > [data-banner="2"],
+  .demo-banner-controls:has([data-slide="3"]:checked) > [data-banner="3"] {
+    display: flex;
+  }
+}
+
+@supports selector(::scroll-button(right)) and (anchor-name: --demo-banner) {
+  .demo-banner-controls {
+    display: none;
+  }
+
+  .swiper.demo-banners {
+    anchor-name: --demo-banner;
+    scroll-behavior: smooth;
+  }
+
+  .demo-banners::scroll-button(left),
+  .demo-banners::scroll-button(right) {
+    position: absolute;
+    position-anchor: --demo-banner;
+    top: anchor(center);
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 34px;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: #fff;
+    font: 28px/1 Arial, sans-serif;
+    text-shadow: 0 1px 5px #000;
+    transform: translateY(-50%);
+    cursor: pointer;
+  }
+
+  .demo-banners::scroll-button(left) {
+    left: calc(anchor(left) + 8px);
+    content: "‹" / attr(data-previous);
+  }
+
+  .demo-banners::scroll-button(right) {
+    right: calc(anchor(right) + 8px);
+    content: "›" / attr(data-next);
+  }
+
+  .demo-banners::scroll-button(*):disabled {
+    opacity: .3;
+    cursor: default;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .swiper.demo-banners {
+      scroll-behavior: auto;
+    }
+  }
 }
