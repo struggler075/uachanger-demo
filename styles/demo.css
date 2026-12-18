@@ -153,6 +153,7 @@
 
 .demo-banners .swiper-slide img {
   width: 100%;
+  height: auto;
 }
 
 .demo-reviews .swiper-wrapper,
@@ -326,4 +327,9 @@
 .demo-reviews .swiper-slide > .MuiPaper-root {
   width: 100%;
   min-width: 0;
+}
+/* Keep the space for the banner stable while its images load. */
+.swiper.demo-banners {
+  width: 100%;
+  aspect-ratio: var(--demo-banner-aspect, auto);
 }

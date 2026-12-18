@@ -269,13 +269,14 @@
         this.close(false);
         return;
       }
-      this.panel.style.left = rect.left + 'px';
-      this.panel.style.width = rect.width + 'px';
-      const bottomSpace = innerHeight - rect.bottom;
-      const above = bottomSpace < 260 && rect.top > bottomSpace;
-      this.panel.style.top = above ? 'auto' : rect.bottom + 'px';
-      this.panel.style.bottom = above ? innerHeight - rect.top + 'px' : 'auto';
-      this.panel.style.maxHeight = Math.max(96, Math.min(360, (above ? rect.top : bottomSpace) - 8)) + 'px';
+      const inset = 1;
+      const gap = 8;
+      this.panel.style.left = rect.left + inset + 'px';
+      this.panel.style.width = rect.width - 2 * inset + 'px';
+      const height = this.panel.getBoundingClientRect().height;
+      const above = rect.bottom + gap + height > innerHeight && rect.top >= height + gap;
+      this.panel.style.top = above ? 'auto' : rect.bottom + gap + 'px';
+      this.panel.style.bottom = above ? innerHeight - rect.top + gap + 'px' : 'auto';
     }
 
     close(restore = true) {
@@ -339,6 +340,7 @@
       }
       if (!active.filtered.length) fragment.append(element('div','exchange-picker-empty',labels[lang][6]));
       this.list.replaceChildren(fragment);
+      this.position();
     }
 
     choose(item) {
@@ -582,16 +584,7 @@
         if (!item || (picker.active?.widget===this && picker.active.side===side)) continue;
         const value=currencyLabel(item,this.lang);
         if (control.tagName==='INPUT') control.value=value;
-        else {
-          const picture=control.querySelector('img') || element('img');
-          picture.width=24;
-          picture.height=24;
-          setIcon(picture,item,this.lang);
-          picture.alt='';
-          control.replaceChildren(picture,document.createTextNode(value));
-          control.classList.add('exchange-mobile-value');
-          continue;
-        }
+        else control.textContent=value;
         const field=control.closest('.MuiInputBase-root');
         let picture=field?.querySelector('img');
         if (!picture && field && item.image) {
