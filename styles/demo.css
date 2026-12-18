@@ -286,7 +286,7 @@
   display: none;
 }
 
-@media (max-width: 899px) {
+@media (max-width: 599px) {
   .demo-desktop-calculator {
     display: none;
   }
@@ -321,4 +321,9 @@
 
 .demo-partners .swiper-wrapper {
   gap: 48px;
+}
+
+.demo-reviews .swiper-slide > .MuiPaper-root {
+  width: 100%;
+  min-width: 0;
 }
