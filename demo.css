@@ -62,12 +62,12 @@
   left: 0;
 }
 
-#demo-cookie-dismiss {
+[data-demo-cookie] {
   position: fixed;
   inset: 0 auto auto 0;
 }
 
-#demo-cookie-dismiss:target ~ .mui-1ivwgbg {
+[data-demo-cookie]:target ~ .mui-1ivwgbg {
   display: none;
 }
 
@@ -195,8 +195,28 @@ div:has(> .demo-banners) {
 }
 
 div:has(> .demo-banners):not(:has(.swiper-slide:target)) [data-banner="1"],
-div:has(> .demo-banners #demo-banner-1:target) [data-banner="1"],
-div:has(> .demo-banners #demo-banner-2:target) [data-banner="2"],
-div:has(> .demo-banners #demo-banner-3:target) [data-banner="3"] {
+div:has(> .demo-banners [data-demo-banner="1"]:target) [data-banner="1"],
+div:has(> .demo-banners [data-demo-banner="2"]:target) [data-banner="2"],
+div:has(> .demo-banners [data-demo-banner="3"]:target) [data-banner="3"] {
   display: flex;
+}
+
+/* Each language is a section of this document. The active fragment also
+   preserves the selected language while browsing banners or dismissing cookies. */
+.demo-page {
+  display: none;
+}
+
+#lang-ru,
+.demo-page:target,
+.demo-page:has(:target) {
+  display: contents;
+}
+
+body:has(.demo-page:not(#lang-ru):target, .demo-page:not(#lang-ru) :target) #lang-ru {
+  display: none;
+}
+
+.demo-page a[aria-disabled="true"] {
+  cursor: default;
 }
