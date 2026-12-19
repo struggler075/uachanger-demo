@@ -231,6 +231,13 @@
   height: 100%;
   opacity: 0;
 }
+.ua-request-form label:has(input:is([type="checkbox"],[type="radio"])) {
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+.ua-request-form label:has(input:is([type="checkbox"],[type="radio"])) :is(.MuiFormControlLabel-label,.MuiTypography-root,a) {
+  color: #000;
+}
 .ua-request-form .MuiCheckbox-root:has(input:checked) svg rect {
   fill: #fff;
   stroke: #000;
