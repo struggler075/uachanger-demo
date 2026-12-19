@@ -580,10 +580,10 @@
           (index===side*2 && belowMin) || (index===side*2+1 && aboveMax));
       });
       const valid=finite && value>0 && !belowMin && !aboveMax;
-      this.status.hidden=valid || (!String(this.amounts[side].value).trim() && !typing && !force);
-      this.status.textContent=valid ? '' : (!Number.isFinite(value) || value<=0 ? labels[this.lang][12] :
-        labels[this.lang][13]+': '+grouped(min)+' – '+grouped(max)+' '+this.selected[side].unit);
-      this.amounts[side].setAttribute('aria-invalid',String(!valid && !this.status.hidden));
+      const showError=!valid && (Boolean(String(this.amounts[side].value).trim()) || typing || force);
+      this.status.hidden=!showError || belowMin || aboveMax;
+      this.status.textContent=this.status.hidden ? '' : labels[this.lang][12];
+      this.amounts[side].setAttribute('aria-invalid',String(showError));
       this.amounts[1-side].setAttribute('aria-invalid','false');
       return valid;
     }
