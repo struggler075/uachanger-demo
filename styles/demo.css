@@ -220,10 +220,6 @@ body:has(.demo-mobile-menu[open]) {
     anchor-name: --banner-track;
   }
 
-  .demo-partners {
-    anchor-name: --partner-track;
-  }
-
   .demo-carousel-frame .demo-carousel-fallback {
     display: none;
   }
@@ -253,14 +249,6 @@ body:has(.demo-mobile-menu[open]) {
     position-anchor: --banner-track;
   }
 
-  .demo-frame-partners .demo-carousel::scroll-button(left),
-  .demo-frame-partners .demo-carousel::scroll-button(right) {
-    position-anchor: --partner-track;
-    background: #f5f6f7;
-    color: #1145ff;
-    text-shadow: none;
-  }
-
   .demo-carousel-frame .demo-carousel::scroll-button(left) {
     left: calc(anchor(left) + 4px);
     content: "‹" / attr(data-previous);
@@ -276,9 +264,7 @@ body:has(.demo-mobile-menu[open]) {
     cursor: default;
   }
 
-  .demo-frame-partners:not(:hover):not(:focus-within) .demo-carousel::scroll-button(*) {
-    opacity: 0;
-  }
+
 }
 
 @media (max-width: 899px) {
@@ -334,15 +320,6 @@ body:has(.demo-mobile-menu[open]) {
   transform: rotate(180deg);
 }
 
-@media (min-width: 600px) {
-  .demo-frame-partners .demo-carousel::scroll-button(*) {
-    transition: opacity .16s ease;
-  }
-}
-
-.demo-banners .swiper-wrapper {
-  gap: 50px;
-}
 
 .demo-partners .swiper-wrapper {
   gap: 48px;
@@ -374,17 +351,11 @@ body:has(.demo-mobile-menu[open]) {
 
 /* Touch users can swipe the partner carousel without arrow overlays. */
 @media (max-width: 599px), (hover: none) and (pointer: coarse) {
-  header .mui-c41dko,
-  .demo-frame-partners .demo-carousel-fallback {
+  header .mui-c41dko {
     display: none;
   }
 
-  @supports selector(::scroll-button(right)) {
-    .swiper.demo-partners::scroll-button(*) {
-      content: none;
-      display: none;
-    }
-  }
+
 }
 
 @media (max-width: 899px) {
@@ -463,5 +434,15 @@ body:has(.demo-mobile-menu[open]) {
   .demo-frame-banners .demo-carousel::scroll-button(right) {
     right: calc(anchor(right) + 10px);
     content: "next" / attr(data-next);
+  }
+}
+
+.demo-frame-partners .demo-carousel-fallback {
+  display: none;
+}
+@supports selector(::scroll-button(right)) {
+  .demo-frame-partners .swiper.demo-partners::scroll-button(*) {
+    content: none;
+    display: none;
   }
 }

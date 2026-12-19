@@ -572,7 +572,14 @@
         if (Number.isFinite(value)) activeGiving=this.amounts[0].value;
       }
       const min=pair.limits[side*2],max=pair.limits[side*2+1];
-      const valid=Number.isFinite(value) && value>0 && (!min || value>=min) && (!max || value<=max);
+      const finite=Number.isFinite(value);
+      const belowMin=finite && min>0 && value<min;
+      const aboveMax=finite && max>0 && value>max;
+      this.root.querySelectorAll('.mui-bvy0lq').forEach((label,index)=>{
+        label.classList.toggle('exchange-limit-invalid',
+          (index===side*2 && belowMin) || (index===side*2+1 && aboveMax));
+      });
+      const valid=finite && value>0 && !belowMin && !aboveMax;
       this.status.hidden=valid || (!String(this.amounts[side].value).trim() && !typing && !force);
       this.status.textContent=valid ? '' : (!Number.isFinite(value) || value<=0 ? labels[this.lang][12] :
         labels[this.lang][13]+': '+grouped(min)+' – '+grouped(max)+' '+this.selected[side].unit);
