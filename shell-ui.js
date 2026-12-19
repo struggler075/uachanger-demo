@@ -1,6 +1,23 @@
 (() => {
   'use strict';
   const base = new URL('.', document.currentScript.src);
+  const readonlyFieldSelector='input[readonly],textarea[readonly],select[readonly]';
+  function unlockReadonlyFields(root){
+    const fields=[];
+    if(root.nodeType===1&&root.matches(readonlyFieldSelector))fields.push(root);
+    if(root.querySelectorAll)fields.push(...root.querySelectorAll(readonlyFieldSelector));
+    for(const field of fields){
+      if('readOnly' in field)field.readOnly=false;
+      field.removeAttribute('readonly');
+    }
+  }
+  unlockReadonlyFields(document);
+  new MutationObserver(records=>{
+    for(const record of records){
+      if(record.type==='attributes')unlockReadonlyFields(record.target);
+      else for(const node of record.addedNodes)unlockReadonlyFields(node);
+    }
+  }).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['readonly']});
   const stylesheet = document.createElement('link');
   stylesheet.rel = 'stylesheet';
   stylesheet.href = new URL('shell-ui.css?v=mobile',base);
