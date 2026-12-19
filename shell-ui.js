@@ -271,7 +271,8 @@
       carousel.addEventListener('pointerdown',event=>{
         if(event.pointerType==='mouse'&&event.button!==0)return;
         suppressClick=false;
-        drag={id:event.pointerId,x:event.clientX,left:carousel.scrollLeft};
+        stopAutoplay();
+        drag={id:event.pointerId,x:event.clientX,left:carousel.scrollLeft,moved:false};
       });
       carousel.addEventListener('pointermove',event=>{
         if(!drag||drag.id!==event.pointerId)return;
@@ -280,7 +281,7 @@
         if(!suppressClick&&Math.abs(distance)<6)return;
         if(!suppressClick){
           suppressClick=true;
-          stopAutoplay();
+          drag.moved=true;
           carousel.classList.add('ua-carousel-dragging');
           try{carousel.setPointerCapture(event.pointerId);}catch{}
         }
@@ -288,13 +289,23 @@
       });
       function finish() {
         if(!drag)return;
+        const gesture=drag;
         drag=null;
+        if(banners&&gesture.moved){
+          const width=carousel.clientWidth||1;
+          const current=Math.round(gesture.left/width);
+          const delta=carousel.scrollLeft-gesture.left;
+          const step=Math.abs(delta)>width*0.12?Math.sign(delta):0;
+          const last=Math.max(0,carousel.querySelectorAll('.swiper-slide').length-1);
+          const index=Math.max(0,Math.min(last,current+step));
+          carousel.scrollTo({left:index*width,behavior:'smooth'});
+        }
         carousel.classList.remove('ua-carousel-dragging');
-        if(suppressClick){
+        if(gesture.moved){
           clearTimeout(suppressClickTimer);
           suppressClickTimer=setTimeout(()=>{suppressClick=false;},400);
-          startAutoplay();
         }
+        startAutoplay();
       }
       carousel.addEventListener('pointerup',finish);
       carousel.addEventListener('pointercancel',finish);
