@@ -383,7 +383,7 @@
       this.status.setAttribute('role','status');
       this.status.hidden = true;
       this.rate = root.querySelector('.mui-qufb3x') || element('p','exchange-inline-rate');
-      this.range = root.querySelector('.mui-1dq2mrs') || element('button','MuiButtonBase-root MuiButton-root MuiButton-outlined MuiButton-outlinedPrimary MuiButton-sizeSmall MuiButton-outlinedSizeSmall MuiButton-colorPrimary mui-1dq2mrs');
+      this.range = root.querySelector('.mui-1dq2mrs') || element('button','MuiButtonBase-root MuiButton-root MuiButton-outlined MuiButton-outlinedPrimary MuiButton-sizeSmall MuiButton-outlinedSizeSmall MuiButton-colorPrimary mui-1dq2mrs exchange-range-trigger');
       this.range.removeAttribute('popovertarget');
       this.range.addEventListener('click',()=>showTiers(this));
       if (!root.contains(this.range)) {

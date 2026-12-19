@@ -226,14 +226,24 @@
 }
 
 .exchange-range-trigger {
-  padding: 3px 8px;
-  border: 1px solid #8497ff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 2px 8px;
+  border: 1px solid rgba(17, 69, 255, .5);
   border-radius: 8px;
   background: transparent;
   color: #000;
-  font: inherit;
+  font: 500 14px/20px Raleway, "Raleway Fallback", sans-serif;
+  text-transform: none;
   cursor: pointer;
+  transition: background-color 250ms cubic-bezier(.4, 0, .2, 1), border-color 250ms cubic-bezier(.4, 0, .2, 1);
 }
+
+.exchange-range-trigger:hover { background-color: rgba(17, 69, 255, .04); }
 
 .exchange-tiers {
   box-sizing: border-box;
