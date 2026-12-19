@@ -333,6 +333,28 @@ body:has(.demo-mobile-menu[open]) {
 .swiper.demo-banners {
   width: 100%;
   aspect-ratio: var(--demo-banner-aspect, auto);
+  overflow: hidden;
+  scroll-snap-type: none;
+  scroll-behavior: auto;
+  touch-action: pan-y;
+}
+
+.demo-banners .swiper-wrapper {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+}
+
+.demo-banners .swiper-button-prev,
+.demo-banners .swiper-button-next {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.demo-frame-banners .demo-carousel::scroll-button(*) {
+  display: none;
 }
 
 /* Operator status uses the original offline border and text. */

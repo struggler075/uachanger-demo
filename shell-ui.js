@@ -247,6 +247,81 @@
     }
 
     for (const carousel of document.querySelectorAll('.demo-banners,.demo-reviews,.demo-partners')) {
+      if(carousel.classList.contains('demo-banners')){
+        const wrapper=carousel.querySelector('.swiper-wrapper');
+        const slides=[...carousel.querySelectorAll('.swiper-slide')];
+        if(!wrapper||!slides.length)continue;
+        let index=0,gesture=null,ignoreClick=false,ignoreClickTimer,autoplay;
+        const width=()=>carousel.clientWidth||1;
+        const moveTo=(next,animate=true)=>{
+          index=(next+slides.length)%slides.length;
+          wrapper.style.transition=animate?'transform 300ms ease':'none';
+          wrapper.style.transform=`translate3d(${-index*width()}px,0,0)`;
+        };
+        const stop=()=>clearInterval(autoplay);
+        const start=()=>{
+          stop();
+          if(document.hidden||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+          autoplay=setInterval(()=>moveTo(index+1),5000);
+        };
+        moveTo(0,false);
+        start();
+        carousel.addEventListener('mouseenter',stop);
+        carousel.addEventListener('mouseleave',start);
+        carousel.addEventListener('focusin',stop);
+        carousel.addEventListener('focusout',start);
+        document.addEventListener('visibilitychange',()=>document.hidden?stop():start());
+        window.addEventListener('resize',()=>moveTo(index,false),{passive:true});
+        for(const [selector,step,label] of [['.swiper-button-prev',-1,carousel.dataset.previous||'Previous'],['.swiper-button-next',1,carousel.dataset.next||'Next']]){
+          const button=element('button',selector.slice(1));
+          button.type='button';
+          button.setAttribute('aria-label',label);
+          carousel.append(button);
+          button.addEventListener('click',()=>moveTo(index+step));
+        }
+        carousel.addEventListener('pointerdown',event=>{
+          if(event.pointerType==='mouse'&&event.button!==0)return;
+          stop();
+          gesture={id:event.pointerId,x:event.clientX,delta:0,moved:false};
+        });
+        carousel.addEventListener('pointermove',event=>{
+          if(!gesture||gesture.id!==event.pointerId)return;
+          if(event.pointerType==='mouse'&&!event.buttons){finish(false);return;}
+          gesture.delta=event.clientX-gesture.x;
+          if(!gesture.moved&&Math.abs(gesture.delta)<6)return;
+          if(!gesture.moved){
+            gesture.moved=true;
+            ignoreClick=true;
+            carousel.classList.add('ua-carousel-dragging');
+            try{carousel.setPointerCapture(event.pointerId);}catch{}
+          }
+          wrapper.style.transition='none';
+          wrapper.style.transform=`translate3d(${-index*width()+gesture.delta}px,0,0)`;
+        });
+        function finish(cancelled=false){
+          if(!gesture)return;
+          const ended=gesture;
+          gesture=null;
+          carousel.classList.remove('ua-carousel-dragging');
+          if(ended.moved&&!cancelled&&Math.abs(ended.delta)>Math.max(36,width()*0.12))moveTo(index+(ended.delta<0?1:-1));
+          else moveTo(index);
+          if(ended.moved){
+            clearTimeout(ignoreClickTimer);
+            ignoreClickTimer=setTimeout(()=>{ignoreClick=false;},400);
+          }
+          start();
+        }
+        carousel.addEventListener('pointerup',()=>finish(false));
+        carousel.addEventListener('pointercancel',()=>finish(true));
+        carousel.addEventListener('lostpointercapture',()=>finish(true));
+        carousel.addEventListener('click',event=>{
+          if(!ignoreClick)return;
+          ignoreClick=false;
+          event.preventDefault();
+          event.stopPropagation();
+        },true);
+        continue;
+      }
       let drag;
       let suppressClick=false;
       let suppressClickTimer;
