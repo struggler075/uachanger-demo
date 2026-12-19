@@ -279,5 +279,5 @@
 .ua-request-form .exchange-field-icon { margin-right: 0; object-fit: contain; }
 .ua-exchange-index { background-image: none; }
 
-.mui-fhlor8 .MuiCollapse-root[hidden] { display: none; }
-.mui-fhlor8 button[aria-expanded="false"] svg { transform: rotate(180deg); }
+:is(.mui-fhlor8,.mui-1qvy3bd) .MuiCollapse-root[hidden] { display: none; }
+:is(.mui-fhlor8,.mui-1qvy3bd) button[aria-expanded="false"] svg { transform: rotate(180deg); }
