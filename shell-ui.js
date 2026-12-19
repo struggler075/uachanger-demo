@@ -3,10 +3,10 @@
   const base = new URL('.', document.currentScript.src);
   const stylesheet = document.createElement('link');
   stylesheet.rel = 'stylesheet';
-  stylesheet.href = new URL('shell-ui.css',base);
+  stylesheet.href = new URL('shell-ui.css?v=mobile',base);
   document.head.append(stylesheet);
   const data = document.createElement('script');
-  data.src = new URL('shell-ui-data.js',base);
+  data.src = new URL('shell-ui-data.js?v=mobile',base);
   data.onload = initialize;
   document.head.append(data);
 
@@ -58,6 +58,70 @@
     }
   }
 
+  const authMessages = {
+    ru:['Заполните это поле','Введите корректный email','Пароли не совпадают','Подтвердите согласие','Данные проверены'],
+    en:['Complete this field','Enter a valid email address','Passwords do not match','Confirm your consent','Fields verified'],
+    uk:['Заповніть це поле','Введіть коректний email','Паролі не збігаються','Підтвердьте згоду','Дані перевірено'],
+    es:['Completa este campo','Introduce un correo válido','Las contraseñas no coinciden','Confirma tu consentimiento','Campos verificados'],
+    pt:['Preencha este campo','Informe um e-mail válido','As senhas não coincidem','Confirme seu consentimento','Campos verificados']
+  };
+
+  function bindAuth(dialog,locale) {
+    const group=dialog.querySelector('[data-visual-auth]');
+    if (!group) return;
+    const form=element('form',group.className);
+    form.noValidate=true;
+    form.append(...group.childNodes);
+    group.replaceWith(form);
+    const messages=authMessages[locale];
+    const fields=[...form.querySelectorAll('input[type=email],input[type=password],input[type=checkbox]')];
+    const passwords=fields.filter(input=>input.type==='password');
+    const status=element('p','ua-form-success');
+    status.setAttribute('role','status');
+    form.append(status);
+    form.querySelector('button.mui-1gig39j').type='submit';
+    let submitted=false;
+
+    function validate(input) {
+      let message='';
+      if (input.type==='checkbox'&&!input.checked) message=messages[3];
+      else if (input.type!=='checkbox'&&!input.value.trim()) message=messages[0];
+      else if (input.validity.typeMismatch) message=messages[1];
+      else if (input===passwords[1]&&input.value!==passwords[0].value) message=messages[2];
+      input.setAttribute('aria-invalid',String(Boolean(message)));
+      input.closest('.MuiInputBase-root')?.classList.toggle('Mui-error',Boolean(message));
+      input.errorMessage.textContent=message;
+      return !message;
+    }
+
+    for (const [index,input] of fields.entries()) {
+      input.readOnly=false;
+      input.required=true;
+      const error=element('span','ua-field-error');
+      error.id='ua-auth-error-'+index;
+      error.setAttribute('aria-live','polite');
+      input.setAttribute('aria-describedby',error.id);
+      (input.closest('legend,label.MuiFormControlLabel-root')||input.parentElement).append(error);
+      input.errorMessage=error;
+      input.addEventListener('input',()=>{
+        status.textContent='';
+        if(submitted)fields.forEach(validate);
+      });
+    }
+    for (const input of passwords) {
+      input.parentElement.querySelector('button')?.addEventListener('click',()=>{
+        input.type=input.type==='password'?'text':'password';
+      });
+    }
+    form.addEventListener('submit',event=>{
+      event.preventDefault();
+      submitted=true;
+      const invalid=fields.filter(input=>!validate(input));
+      if(invalid.length){invalid[0].focus();return;}
+      status.textContent=messages[4];
+    });
+  }
+
   function initialize() {
     const reference=window.UAShellUi;
     if (!reference) return;
@@ -80,22 +144,28 @@
         closing.setAttribute('aria-label',words[locale].close);
         closing.addEventListener('click',()=>dialog.close());
       }
-      const nextMode=mode==='login'?'register':'login';
-      const next=(reference[locale].titles[nextMode]||words[locale][nextMode]).trim();
-      for(const item of dialog.querySelectorAll('a,button,span,p')){
-        if(item.children.length||item.textContent.trim()!==next)continue;
-        if(item.tagName!=='BUTTON'){
-          item.setAttribute('role','button');
-          item.tabIndex=0;
-          item.addEventListener('keydown',event=>{
-            if(event.key==='Enter'||event.key===' '){event.preventDefault();openAuth(locale,nextMode);}
-          });
+      const modes=mode==='login'?['register','reset']:mode==='reset'?['register']:['login'];
+      for (const nextMode of modes) {
+        const next=reference[locale].titles[nextMode];
+        for (const item of dialog.querySelectorAll('a,button,span,p')) {
+          if (item.children.length||item.textContent.trim()!==next) continue;
+          if (item.tagName!=='BUTTON') {
+            item.setAttribute('role','button');
+            item.tabIndex=0;
+            item.addEventListener('keydown',event=>{
+              if(event.key==='Enter'||event.key===' '){event.preventDefault();openAuth(locale,nextMode);}
+            });
+          }
+          item.addEventListener('click',()=>openAuth(locale,nextMode));
         }
-        item.addEventListener('click',()=>openAuth(locale,nextMode));
       }
+      bindAuth(dialog,locale);
       if(!dialog.open)dialog.showModal();
       closing?.focus({preventScroll:true});
     }
+
+    const route = location.pathname.match(/\/(login|register|lostpass)(?:\/|$)/)?.[1];
+    if (route) openAuth(activeLanguage(),route==='lostpass'?'reset':route);
 
     for(const header of document.querySelectorAll('header')){
       const locale=header.closest('[lang]')?.lang||document.documentElement.lang||'ru';
@@ -147,6 +217,21 @@
       });
     }
 
+    for (const menu of document.querySelectorAll('.demo-language,.demo-mobile-menu')) {
+      const summary=menu.querySelector('summary');
+      menu.addEventListener('keydown',event=>{
+        if(event.defaultPrevented||event.key!=='Escape'||!menu.open)return;
+        event.preventDefault();
+        menu.open=false;
+        summary?.focus();
+      });
+      if (menu.classList.contains('demo-language')) {
+        document.addEventListener('pointerdown',event=>{
+          if (!menu.contains(event.target)) menu.open=false;
+        });
+      }
+    }
+
     const top=element('button','ua-back-top');
     top.innerHTML=reference.topIcon;
     top.hidden=true;
@@ -161,6 +246,18 @@
     updateTop();
     updateOperatorBadges();
     window.setInterval(updateOperatorBadges,30000);
+
+    try {
+      if (localStorage.getItem('ua.cookies.dismissed')) {
+        for (const prompt of document.querySelectorAll('.mui-1ivwgbg')) prompt.hidden=true;
+      }
+    } catch { /* The fragment link works without storage. */ }
+    for (const link of document.querySelectorAll('.mui-1ivwgbg a[href$="demo-cookie-dismiss"]')) {
+      link.addEventListener('click',()=>{
+        link.closest('.mui-1ivwgbg').hidden=true;
+        try { localStorage.setItem('ua.cookies.dismissed','true'); } catch { /* The prompt is already hidden. */ }
+      });
+    }
 
     if(/\/(aml-checker|crypto-deposit)(?:\/|$)/.test(location.pathname)){
       const script=document.createElement('script');
