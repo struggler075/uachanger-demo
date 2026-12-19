@@ -33,7 +33,16 @@
     const destination = location.pathname.match(/-to-([\w.-]+)(?:\/|$)/i)?.[1]?.toUpperCase();
     const memoLabels = {GRAM:'MEMO',TON:'MEMO',XRP:'Destination tag',XLM:'MEMO',ATOM:'MEMO',EOS:'MEMO'};
     const wallet = form.querySelector('legend input[type="text"]:not([inputmode]):not([role])');
-    if (memoLabels[destination] && wallet && !form.querySelector('[name="memo"], [name$=".memo"]')) {
+    const existingMemo = form.querySelector('textarea[placeholder*="memo" i], input[name="memo"], input[name$=".memo"]');
+    if (existingMemo) {
+      existingMemo.name = 'memo';
+      existingMemo.readOnly = false;
+      const counter = existingMemo.closest('legend')?.querySelector('.mui-bvy0lq, p:last-of-type');
+      existingMemo.addEventListener('input',()=>{
+        if (counter && /^\d+\/100$/.test(counter.textContent.trim())) counter.textContent=existingMemo.value.length+'/100';
+      });
+    }
+    if (memoLabels[destination] && wallet && !existingMemo) {
       const field = wallet.closest('.MuiGrid2-root');
       if (field) {
         const memo = field.cloneNode(true);
