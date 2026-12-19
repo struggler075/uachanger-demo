@@ -239,14 +239,14 @@
   color: #000;
 }
 .ua-request-form .MuiCheckbox-root:has(input:checked) svg rect {
-  fill: #fff;
-  stroke: #000;
+  fill: #1145ff;
+  stroke: #fff;
 }
 .ua-request-form .MuiCheckbox-root:has(input:checked)::after {
   position: absolute;
   width: 7px;
   height: 13px;
-  border: solid #1145ff;
+  border: solid #fff;
   border-width: 0 2px 2px 0;
   content: "";
   transform: translateY(-2px) rotate(40deg);
