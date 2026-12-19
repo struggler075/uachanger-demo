@@ -1,7 +1,6 @@
 (() => {
   'use strict';
   const base=new URL('.',document.currentScript.src);
-  const api='https://uachanger.com';
   const language=document.documentElement.lang||'ru';
   const text={
     ru:['Поиск','Ничего не найдено','дней','годовых','мин','макс'],
@@ -22,16 +21,9 @@
     return fallback;
   }
   async function get(path,params={}){
-    const query=new URLSearchParams({lang:language,...params});
-    try{
-      const answer=await fetch(api+path+'?'+query,{credentials:'omit',signal:AbortSignal.timeout(7000)});
-      if(!answer.ok)throw Error('Public API unavailable');
-      return await answer.json();
-    }catch{
-      const store=await localData();
-      if(params.currency&&params.currency!=='USDT'&&path.endsWith('/staking/plans'))return {data:[]};
-      return store[path]||{data:[],meta:{}};
-    }
+    const store=await localData();
+    if(path.endsWith('/staking/plans'))return store.plansByCurrency[params.currency]||{data:[]};
+    return store[path]||{data:[],meta:{}};
   }
 
   const popup=document.createElement('div');
@@ -124,6 +116,33 @@
   const main=document.querySelector('main');
   if(!main)return;
 
+  function validateAction(button,field,validate){
+    if(!button||!field)return;
+    const message=document.createElement('span');
+    message.className='ua-field-error';
+    message.setAttribute('role','status');
+    field.closest('legend')?.append(message);
+    button.removeAttribute('popovertarget');
+    button.addEventListener('click',()=>{
+      const error=validate();
+      message.textContent=error;
+      field.setAttribute('aria-invalid',String(Boolean(error)));
+      if(error)field.focus();
+    });
+    field.addEventListener('input',()=>{
+      message.textContent='';
+      field.setAttribute('aria-invalid','false');
+    });
+  }
+
+  const fieldMessages={
+    ru:['Введите адрес кошелька','Укажите сумму в допустимом диапазоне'],
+    uk:['Введіть адресу гаманця','Вкажіть суму в допустимому діапазоні'],
+    en:['Enter a wallet address','Enter an amount within the limits'],
+    es:['Introduce la dirección de la cartera','Introduce un importe dentro del rango'],
+    pt:['Informe o endereço da carteira','Informe um valor dentro dos limites']
+  }[language]||['Enter a wallet address','Enter an amount within the limits'];
+
   async function aml(){
     // Keep the address editable even if the cached page still has old form attributes.
     const wallet=main.querySelector('[data-aml-wallet]') ||
@@ -134,6 +153,7 @@
       wallet.autocomplete='off';
       wallet.removeAttribute('name');
     }
+    validateAction(main.querySelector('button.mui-1gig39j'),wallet,()=>wallet.value.trim()?'':fieldMessages[0]);
     const [coin,network]=main.querySelectorAll('[role=combobox]');
     if(!coin||!network)return;
     let coins=[],networks=[];
@@ -194,7 +214,7 @@
       if(ticker)ticker.textContent=code;
       const image=coin.closest('.MuiInputBase-root')?.querySelector('img');
       const info=currencies.find(row=>row.value===code);
-      if(image&&info?.icon)image.src=api+'/uploads/'+info.icon.split('/').map(encodeURIComponent).join('/');
+      if(image&&info?.icon)image.src=new URL(info.icon,base);
       const response=await get('/api/v1/staking/plans',{currency:code});
       if(ticket!==requests)return;
       plans=(response.data||[]).map(item=>({...item.attributes,id:item.id})).filter(item=>item.is_active!==false).sort((a,b)=>a.duration_minutes-b.duration_minutes);
@@ -209,8 +229,12 @@
     bind(coin,()=>currencies,code=>chooseCoin(code).catch(()=>{}),{search:true,value:()=>currentCoin});
     bind(plan,()=>plans.map(item=>({value:item.id,label:label(item)})),choosePlan,{value:()=>selected?.id});
     amount.addEventListener('input',refresh);
+    validateAction(top.querySelector('button.mui-1qz91of'),amount,()=>{
+      const value=Number(amount.value.trim().replace(',','.'));
+      return selected&&value>=Number(selected.min_amount)&&value<=Number(selected.max_amount)?'':fieldMessages[1];
+    });
     const [options,popular]=await Promise.all([get('/api/v1/staking/currencies'),get('/api/v1/staking/popular-plans')]);
-    currencies=(options.data||[]).map(item=>({value:item.attributes.ticker,label:item.attributes.ticker+' | '+item.attributes.name,icon:item.attributes.icon}));
+    currencies=(options.data||[]).map(item=>({value:item.attributes.ticker,label:item.attributes.ticker+' | '+item.attributes.name,icon:item.attributes.localIcon}));
     for(const card of main.querySelectorAll('.mui-156etdi')){
       const code=card.textContent.trim().split('|')[0].trim();
       const entry=popular.data?.find(item=>item.attributes.currency===code);

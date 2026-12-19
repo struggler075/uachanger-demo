@@ -191,3 +191,35 @@
 .ua-service-select { cursor: pointer; }
 
 .ua-auth-dialog { width: min(400px, calc(100% - 64px)); margin: auto; }
+
+.ua-auth-dialog .MuiInputBase-root[aria-invalid="true"],
+.ua-auth-dialog .MuiInputBase-root.Mui-error { border-color: #b31b1b; }
+.ua-field-error { display: block; color: #b31b1b; font-size: 13px; line-height: 1.4; }
+.ua-field-error:empty, .ua-form-success:empty { display: none; }
+.ua-form-success { margin: 0; color: #237b21; font-size: 14px; }
+.ua-reset-instructions { margin: 0; }
+.ua-auth-dialog .MuiCheckbox-root, .ua-request-form .MuiCheckbox-root, .ua-request-form .MuiRadio-root { position: relative; }
+.ua-auth-dialog .MuiCheckbox-root svg, .ua-request-form :is(.MuiCheckbox-root,.MuiRadio-root) svg { visibility: hidden; }
+.ua-auth-dialog .MuiCheckbox-root input, .ua-request-form :is(.MuiCheckbox-root,.MuiRadio-root) input {
+  inset: auto;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: #1145ff;
+  opacity: 1;
+  cursor: pointer;
+}
+@media (max-width: 599px) {
+  .ua-back-top { width: 56px; height: 56px; padding: 12px; }
+  .ua-back-top svg { width: 32px; height: 32px; }
+  .ua-auth-dialog { width: min(400px, calc(100% - 32px)); max-width: calc(100% - 32px); }
+}
+
+.ua-request-form .MuiInputBase-root.Mui-error { border-color: #b31b1b; }
+.ua-request-status { padding: 24px; }
+.ua-request-status form { display: grid; gap: 12px; max-width: 420px; }
+.ua-request-status input { display: block; width: 100%; padding: 12px 16px; margin-top: 8px; border: 1px solid #000; border-radius: 8px; font: inherit; }
+.ua-request-status button { padding: 12px 24px; border: 0; border-radius: 8px; background: #1145ff; color: #fff; font: inherit; cursor: pointer; }
+.ua-request-state { display: inline-block; padding: 8px 12px; border-radius: 8px; background: #e3e7f7; color: #183696; }
+.ua-request-state[data-status="completed"] { background: #e1f3df; color: #237b21; }
+.ua-request-state:is([data-status="cancelled"],[data-status="error"]) { background: #f9e5e5; color: #a32121; }

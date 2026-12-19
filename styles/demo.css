@@ -18,43 +18,88 @@
 
 .demo-language-options {
   position: absolute;
-  top: calc(100% + 6px);
-  right: 0;
+  top: calc(100% + 20px);
+  right: -7px;
   z-index: 3;
+  display: flex;
+  flex-direction: column;
   min-width: max-content;
-  padding: 6px 0;
-  border-radius: 8px;
-  background: #fff;
-  box-shadow: 0 3px 14px #0003;
+  padding: 8px 0;
+  background: #ededed;
 }
 
 .demo-language-options a {
-  display: block;
-  padding: 8px 16px;
-  color: #141414;
+  display: grid;
+  min-height: 48px;
+  place-items: center;
+  padding: 0 16px;
+  color: #000;
   text-decoration: none;
 }
 
-.demo-language-options a:hover,
-.demo-language-options a:focus-visible,
-.demo-language-options a[aria-current="page"] {
-  background: #edf2ff;
+.demo-language-options a[hreflang="es"] {
+  order: 1;
+}
+
+.demo-language-options a:is(:hover, :focus-visible, [aria-current="page"]) {
+  background: rgba(17, 69, 255, .08);
+}
+
+.demo-language[open] > summary {
   color: #1145ff;
 }
 
+.demo-language[open] > summary svg {
+  color: inherit;
+  transform: rotate(180deg);
+}
+
 .demo-mobile-menu[open] > summary {
-  z-index: 2;
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 1201;
+}
+
+.demo-mobile-menu[open] > summary svg {
+  visibility: hidden;
+}
+
+.demo-mobile-menu[open] > summary::before,
+.demo-mobile-menu[open] > summary::after {
+  position: absolute;
+  width: 15px;
+  height: 2px;
+  border-radius: 1px;
+  background: #000;
+  content: "";
+}
+
+.demo-mobile-menu[open] > summary::before {
+  transform: rotate(45deg);
+}
+
+.demo-mobile-menu[open] > summary::after {
+  transform: rotate(-45deg);
 }
 
 .demo-mobile-menu .demo-drawer {
   position: fixed;
-  inset: 64px 0 0 auto;
-  width: min(100vw, 420px);
-  max-height: calc(100dvh - 64px);
-  height: auto;
+  inset: 0 0 0 auto;
+  width: min(100vw, 500px);
+  height: 100dvh;
   overflow-y: auto;
+  overscroll-behavior: contain;
   background: #fff;
   box-shadow: 0 6px 24px #0003;
+}
+
+.demo-mobile-menu .mui-zcx625 {
+  min-height: 40px;
+}
+
+body:has(.demo-mobile-menu[open]) {
+  overflow: hidden;
 }
 
 .demo-drawer .demo-language-options {
@@ -325,4 +370,71 @@
 
 .ua-operator-offline .mui-1fpis4w {
   color: #424242;
+}
+
+/* Touch users can swipe the partner carousel without arrow overlays. */
+@media (max-width: 599px), (hover: none) and (pointer: coarse) {
+  header .mui-c41dko,
+  .demo-frame-partners .demo-carousel-fallback {
+    display: none;
+  }
+
+  @supports selector(::scroll-button(right)) {
+    .swiper.demo-partners::scroll-button(*) {
+      content: none;
+      display: none;
+    }
+  }
+}
+
+@media (max-width: 899px) {
+  :is(.mui-1821gv5, .mui-1lcllgv) .MuiAutocomplete-inputRoot {
+    min-height: 51px;
+  }
+
+  .mui-1821gv5 .MuiAutocomplete-inputRoot:has(.exchange-field-icon) .MuiSkeleton-circular {
+    display: none;
+  }
+
+  :is(.mui-1821gv5, .mui-1lcllgv) .MuiAutocomplete-popupIndicator svg {
+    display: none;
+  }
+
+  :is(.mui-1821gv5, .mui-1lcllgv) .MuiAutocomplete-popupIndicator::after {
+    width: 0;
+    height: 0;
+    margin: 8px;
+    border: 5px solid transparent;
+    border-bottom: 0;
+    border-top-color: #757575;
+    content: "";
+  }
+
+  .mui-1821gv5 .mui-1pg8bi > .exchange-inline-limits {
+    gap: 16px;
+    margin: 0;
+    color: #555;
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .mui-1821gv5 .mui-c7yo1x > .exchange-inline-rate {
+    margin: 0;
+    font-size: 16px;
+    line-height: 19px;
+    text-align: left;
+    text-wrap: pretty;
+  }
+}
+
+@media (max-width: 899px) {
+  .mui-1821gv5 .exchange-field-icon { margin-right: 0; }
+  :is(.mui-1821gv5,.mui-1lcllgv) .MuiAutocomplete-popupIndicator::after { margin-right: 0; }
+}
+
+.mui-1ivwgbg[hidden] { display: none; }
+.demo-language[open] > summary svg path { stroke: currentColor; }
+
+.mui-1821gv5 .MuiAutocomplete-inputRoot:has(.exchange-field-icon) .MuiSkeleton-circular {
+  display: none;
 }

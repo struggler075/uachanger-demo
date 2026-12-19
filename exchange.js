@@ -2,7 +2,6 @@
   'use strict';
 
   const base = new URL('.', document.currentScript.src);
-  const api = 'https://uachanger.com/api/directions/from';
   const fallbackPath = new URL('exchange-snapshot.js', base);
   const labels = {
     ru: ['Все', 'Поиск', 'Закрыть', 'Валюта', 'Выберите валюту', 'Загрузка…', 'Ничего не найдено', 'Курс обмена', 'Диапазон', 'Диапазоны обмена', 'Доступный диапазон', 'Курс недоступен', 'Укажите сумму', 'Диапазон суммы', 'Курс', 'Диапазоны для выбранной пары', 'Недоступное направление'],
@@ -11,7 +10,6 @@
     pt: ['Todos', 'Pesquisar', 'Fechar', 'Moeda', 'Escolha uma moeda', 'Carregando…', 'Nenhum resultado', 'Taxa de câmbio', 'Faixa', 'Faixas de câmbio', 'Faixa disponível', 'Taxa indisponível', 'Informe o valor', 'Faixa de valor', 'Taxa', 'Faixas do par selecionado', 'Par indisponível'],
     es: ['Todos', 'Buscar', 'Cerrar', 'Moneda', 'Elige una moneda', 'Cargando…', 'Sin resultados', 'Tipo de cambio', 'Rango', 'Rangos de intercambio', 'Rango disponible', 'Tipo de cambio no disponible', 'Introduce un importe', 'Rango de importe', 'Tasa', 'Rangos del par seleccionado', 'Par no disponible']
   };
-  const endpoints = new Map();
   let snapshotPromise;
   const iconNames = window.UAExchangeIcons || {};
 
@@ -28,95 +26,30 @@
     return snapshotPromise;
   }
 
-  function APIRequest(path, lang) {
-    const key = lang + ':' + path;
-    const saved = endpoints.get(key);
-    if (saved && Date.now() - saved.time < 45000) return saved.promise;
-    const request = fetch(api + path + '?lang=' + encodeURIComponent(lang), {
-      credentials: 'omit',
-      signal: AbortSignal.timeout(7000)
-    }).then(response => {
-      if (!response.ok) throw new Error('Public API unavailable');
-      return response.json();
-    }).then(data => {
-      if (!Array.isArray(data.data) || !data.data.length) throw new Error('Empty API response');
-      return data;
-    }).catch(error => {
-      endpoints.delete(key);
-      throw error;
-    });
-    endpoints.set(key, {time: Date.now(), promise: request});
-    return request;
+  async function catalog() {
+    const copy = await snapshot();
+    const items = copy.origins.map(id => copy.currencies[id]).filter(Boolean);
+    return {items, categories: uniqueCategories(items)};
   }
 
-  function currency(raw) {
-    const properties = raw.properties;
-    return {
-      id: properties.shorthand.toUpperCase(),
-      unit: properties.base_currency || properties.shorthand,
-      image: properties.icon_path,
-      names: Object.fromEntries((raw.langs || []).map(item => [item.properties.lang, item.properties.name])),
-      categories: (properties.categories || []).map(item => item.name)
-    };
-  }
-
-  function limit(field) {
-    return Number(field?.value ?? field ?? 0);
-  }
-
-  function direction(raw) {
-    const {from, to} = raw.with;
-    const input = from.properties;
-    const output = to.properties;
-    const props = raw.properties;
-    return {
-      from: currency(from),
-      to: currency(to),
-      rate: Number(props.rate),
-      limits: [limit(input.from_min_amount), limit(input.from_max_amount), limit(output.to_min_amount), limit(output.to_max_amount)],
-      precision: [input.from_precision, output.to_precision],
-      side: props.tiered_rates_amount_side,
-      tiers: (props.tiered_rates || []).map(row => [Number(row.min_amount), Number(row.max_amount), Number(row.rate), row.export])
-    };
-  }
-
-  async function catalog(lang) {
-    try {
-      const result = await APIRequest('', lang);
-      return {
-        items: result.data.map(item => currency(item.from)),
-        categories: [...(result.includes?.categories || [])].reverse().map(item => item.name)
-      };
-    } catch {
-      const copy = await snapshot();
-      const items = copy.origins.map(id => copy.currencies[id]).filter(Boolean);
-      return {items, categories: uniqueCategories(items)};
-    }
-  }
-
-  async function directions(code, lang) {
-    try {
-      const response = await APIRequest('/' + encodeURIComponent(code), lang);
-      const data = response.data.filter(item => item.with?.from && item.with?.to).map(direction);
-      if (!data.length) throw new Error('No directions');
-      return {data, source: 'api', categories: [...(response.includes?.categories || [])].reverse().map(item => item.name)};
-    } catch {
-      const copy = await snapshot();
-      const data = (copy.pairs[code] || []).map(row => ({
-        from: copy.currencies[code],
-        to: copy.currencies[row[0]],
-        rate: Number(row[1]),
-        limits: row.slice(2, 6).map(Number),
-        precision: row.slice(6, 8),
-        side: row[8],
-        tiers: row[9].map(tier => [Number(tier[0]), Number(tier[1]), Number(tier[2]), tier[3]])
-      })).filter(pair => pair.from && pair.to);
-      return {data, source: 'snapshot', categories: uniqueCategories(data.map(pair => pair.to))};
-    }
+  async function directions(code) {
+    const copy = await snapshot();
+    const data = (copy.pairs[code] || []).map(row => ({
+      from: copy.currencies[code],
+      to: copy.currencies[row[0]],
+      rate: Number(row[1]),
+      limits: row.slice(2, 6).map(Number),
+      precision: row.slice(6, 8),
+      side: row[8],
+      tiers: row[9].map(tier => [Number(tier[0]), Number(tier[1]), Number(tier[2]), tier[3]])
+    })).filter(pair => pair.from && pair.to);
+    return {data, source: 'snapshot', categories: uniqueCategories(data.map(pair => pair.to))};
   }
 
   function uniqueCategories(items) {
-    return [...new Set(items.flatMap(item => item.categories || []))];
+    const order = ['stable','crypto','Moneytransfers','ARS','KZT','UZS','TRY','GEL','WISE','EPS','Bank Account','Bank card','UAH','COD','EUR','USD'];
+    const names = new Set(items.flatMap(item => item.categories || []));
+    return [...order.filter(name=>names.delete(name)), ...names];
   }
 
   function language(element) {
@@ -129,21 +62,12 @@
     return (item.names[lang] || item.names.en || item.id) + ' ' + item.unit;
   }
 
-  function iconURL(item) {
-    if (!item?.image) return '';
-    const path = item.image.split('/').filter(part => part && part !== '..' && part !== '.');
-    if (!path.length) return '';
-    return 'https://uachanger.com/uploads/' + path.map(encodeURIComponent).join('/');
-  }
-
   function setIcon(img, item, lang) {
-    const remote = iconURL(item);
     const local = iconNames[item.image];
     img.alt = currencyLabel(item, lang);
-    img.onerror = local ? () => { img.onerror = null; img.src = remote; } : null;
-    if (remote) img.src = local ? new URL(local, base) : remote;
+    if (local) img.src = new URL(local, base);
     else img.removeAttribute('src');
-    img.hidden = !remote;
+    img.hidden = !local;
   }
 
   function decimal(value) {
@@ -426,7 +350,9 @@
       }
       if (!root.contains(this.rate)) {
         const submit = root.querySelector('.mui-v4q6vj');
-        if (submit) submit.after(this.rate);
+        const rateSlot = directionRoute && root.querySelector('.mui-c7yo1x');
+        if (rateSlot) rateSlot.append(this.rate);
+        else if (submit) submit.after(this.rate);
         else root.append(this.rate);
       }
       this.rate.after(this.status);
@@ -467,7 +393,15 @@
       root.querySelectorAll('.mui-v4q6vj').forEach(button=>{
         button.type = 'button';
         button.addEventListener('click',event=>{
-          if (!this.quote(this.editSide ?? 0,false)) event.preventDefault();
+          if (!this.quote(this.editSide ?? 0,false,true)) {
+            event.preventDefault();
+          } else if (!directionRoute && !this.root.closest('.demo-page')) {
+            const prefix = this.lang === 'en' ? '' : this.lang + '/';
+            const route = [this.pair.from.id,this.pair.to.id].map(code=>encodeURIComponent(code.toLowerCase())).join('-to-');
+            const url = new URL(prefix+'exchange/'+route+'/index.html',base);
+            url.searchParams.set('amount',this.amounts[0].value.replace(',','.'));
+            location.assign(url);
+          }
         });
       });
       root.addEventListener('submit',event=>event.preventDefault());
@@ -580,11 +514,13 @@
       const limits=[...this.root.querySelectorAll('.mui-bvy0lq')];
       const names=['min','max','min','max'];
       if (limits.length<4) {
-        for (const amount of this.amounts) {
-          const line=element('div','exchange-inline-limits');
+        const slots = directionRoute ? this.root.querySelectorAll('.mui-1pg8bi') : [];
+        this.amounts.forEach((amount, index) => {
+          const line = element('div','exchange-inline-limits');
           line.append(element('span','mui-bvy0lq'),element('span','mui-bvy0lq'));
-          amount.closest('.MuiInputBase-root').after(line);
-        }
+          if (slots[index]) slots[index].append(line);
+          else amount.closest('.MuiInputBase-root').after(line);
+        });
       }
       this.root.querySelectorAll('.mui-bvy0lq').forEach((item,index)=>{
         const value=pair.limits[index];
@@ -613,7 +549,7 @@
       }
     }
 
-    quote(side,typing) {
+    quote(side,typing,force=false) {
       if (!this.pair || this.tablePending && !this.selected.length) {
         if (!typing) this.showUnavailable();
         return false;
@@ -637,7 +573,7 @@
       }
       const min=pair.limits[side*2],max=pair.limits[side*2+1];
       const valid=Number.isFinite(value) && value>0 && (!min || value>=min) && (!max || value<=max);
-      this.status.hidden=valid || (!String(this.amounts[side].value).trim() && !typing);
+      this.status.hidden=valid || (!String(this.amounts[side].value).trim() && !typing && !force);
       this.status.textContent=valid ? '' : (!Number.isFinite(value) || value<=0 ? labels[this.lang][12] :
         labels[this.lang][13]+': '+grouped(min)+' – '+grouped(max)+' '+this.selected[side].unit);
       this.amounts[side].setAttribute('aria-invalid',String(!valid && !this.status.hidden));
@@ -703,6 +639,5 @@
 
   window.addEventListener('hashchange',activateVisible);
   window.matchMedia('(max-width: 599px)').addEventListener('change',activateVisible);
-  setInterval(()=>{ if (!document.hidden) { visibleWidget()?.refresh(); refreshPopular(); } },60000);
   requestAnimationFrame(activateVisible);
 })();

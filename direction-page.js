@@ -49,6 +49,6 @@
   delete window.UADirectionTemplate;
   delete window.UADirectionChrome;
   const chromeScript = document.createElement('script');
-  chromeScript.src = new URL('shell-ui.js?v=3', base);
+  chromeScript.src = new URL('shell-ui.js?v=mobile', base);
   document.head.append(chromeScript);
 })();
