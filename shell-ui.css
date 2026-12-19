@@ -266,9 +266,17 @@
   min-height: 47px;
   padding-block: 0;
 }
-.ua-request-form textarea[name="memo"] {
+.ua-request-form textarea[name="memo"]:not([aria-hidden="true"]) {
+  height: 19px;
   min-height: 19px;
   padding-block: 13px;
+  resize: none;
+}
+@supports (field-sizing: content) {
+  .ua-request-form textarea[name="memo"]:not([aria-hidden="true"]) {
+    field-sizing: content;
+    height: auto;
+  }
 }
 .ua-request-form .mui-1pg8bi > .exchange-inline-limits {
   gap: 16px;
