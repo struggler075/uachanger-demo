@@ -249,20 +249,40 @@
     for (const carousel of document.querySelectorAll('.demo-banners,.demo-reviews,.demo-partners')) {
       let drag;
       let suppressClick=false;
+      let suppressClickTimer;
+      const banners=carousel.classList.contains('demo-banners');
+      let autoplayTimer;
+      const startAutoplay=()=>{
+        if(!banners||document.hidden||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+        clearInterval(autoplayTimer);
+        autoplayTimer=setInterval(()=>{
+          const last=carousel.scrollWidth-carousel.clientWidth;
+          const atEnd=carousel.scrollLeft>=last-2;
+          carousel.scrollTo({left:atEnd?0:Math.min(last,carousel.scrollLeft+carousel.clientWidth),behavior:'smooth'});
+        },5000);
+      };
+      const stopAutoplay=()=>clearInterval(autoplayTimer);
+      startAutoplay();
+      carousel.addEventListener('mouseenter',stopAutoplay);
+      carousel.addEventListener('mouseleave',startAutoplay);
+      carousel.addEventListener('focusin',stopAutoplay);
+      carousel.addEventListener('focusout',startAutoplay);
+      document.addEventListener('visibilitychange',()=>document.hidden?stopAutoplay():startAutoplay());
       carousel.addEventListener('pointerdown',event=>{
-        if(event.pointerType!=='mouse'||event.button!==0)return;
+        if(event.pointerType==='mouse'&&event.button!==0)return;
         suppressClick=false;
         drag={id:event.pointerId,x:event.clientX,left:carousel.scrollLeft};
       });
       carousel.addEventListener('pointermove',event=>{
         if(!drag||drag.id!==event.pointerId)return;
-        if(!event.buttons){finish();return;}
+        if(event.pointerType==='mouse'&&!event.buttons){finish();return;}
         const distance=event.clientX-drag.x;
         if(!suppressClick&&Math.abs(distance)<6)return;
         if(!suppressClick){
           suppressClick=true;
+          stopAutoplay();
           carousel.classList.add('ua-carousel-dragging');
-          carousel.setPointerCapture(event.pointerId);
+          try{carousel.setPointerCapture(event.pointerId);}catch{}
         }
         carousel.scrollLeft=drag.left-distance;
       });
@@ -270,6 +290,11 @@
         if(!drag)return;
         drag=null;
         carousel.classList.remove('ua-carousel-dragging');
+        if(suppressClick){
+          clearTimeout(suppressClickTimer);
+          suppressClickTimer=setTimeout(()=>{suppressClick=false;},400);
+          startAutoplay();
+        }
       }
       carousel.addEventListener('pointerup',finish);
       carousel.addEventListener('pointercancel',finish);

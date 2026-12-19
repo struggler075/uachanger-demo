@@ -285,7 +285,7 @@ body:has(.demo-mobile-menu[open]) {
   }
 }
 .swiper.demo-carousel {
-  touch-action: auto;
+  touch-action: pan-y;
   overscroll-behavior-x: contain;
 }
 
