@@ -438,3 +438,30 @@ body:has(.demo-mobile-menu[open]) {
 .mui-1821gv5 .MuiAutocomplete-inputRoot:has(.exchange-field-icon) .MuiSkeleton-circular {
   display: none;
 }
+
+.swiper:is(.demo-banners,.demo-reviews,.demo-partners) {
+  cursor: grab;
+}
+.swiper.demo-carousel.ua-carousel-dragging {
+  scroll-behavior: auto;
+  scroll-snap-type: none;
+  cursor: grabbing;
+  user-select: none;
+}
+@supports selector(::scroll-button(right)) {
+  .demo-frame-banners .demo-carousel::scroll-button(*) {
+    width: 27px;
+    height: 44px;
+    font: 16px/1 swiper-icons;
+    text-shadow: none;
+    opacity: 1;
+  }
+  .demo-frame-banners .demo-carousel::scroll-button(left) {
+    left: calc(anchor(left) + 10px);
+    content: "prev" / attr(data-previous);
+  }
+  .demo-frame-banners .demo-carousel::scroll-button(right) {
+    right: calc(anchor(right) + 10px);
+    content: "next" / attr(data-next);
+  }
+}

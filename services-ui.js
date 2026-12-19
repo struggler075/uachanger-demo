@@ -71,7 +71,7 @@
         if(row.icon){
           const image=document.createElement('img');
           image.alt='';
-          image.src=api+'/uploads/'+row.icon.split('/').map(encodeURIComponent).join('/');
+          image.src=new URL(row.icon,base);
           button.append(image);
         }
         button.append(document.createTextNode(row.label));
@@ -228,7 +228,13 @@
     }
     bind(coin,()=>currencies,code=>chooseCoin(code).catch(()=>{}),{search:true,value:()=>currentCoin});
     bind(plan,()=>plans.map(item=>({value:item.id,label:label(item)})),choosePlan,{value:()=>selected?.id});
-    amount.addEventListener('input',refresh);
+    amount.inputMode='decimal';
+    amount.addEventListener('input',()=>{
+      const cleaned=amount.value.replace(/[^0-9.,]/g,'');
+      const separator=cleaned.search(/[.,]/);
+      amount.value=separator<0?cleaned:cleaned.slice(0,separator+1)+cleaned.slice(separator+1).replace(/[.,]/g,'');
+      refresh();
+    });
     validateAction(top.querySelector('button.mui-1qz91of'),amount,()=>{
       const value=Number(amount.value.trim().replace(',','.'));
       return selected&&value>=Number(selected.min_amount)&&value<=Number(selected.max_amount)?'':fieldMessages[1];

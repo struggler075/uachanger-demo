@@ -209,6 +209,9 @@
       const mobile=header.querySelector('.demo-drawer button.mui-14vels5');
       if(mobile)buttons.push(mobile);
       buttons.forEach((button,index)=>{
+        button.disabled=false;
+        button.classList.remove('Mui-disabled');
+        button.tabIndex=0;
         button.removeAttribute('popovertarget');
         button.addEventListener('click',()=>{
           button.closest('.demo-mobile-menu')?.removeAttribute('open');
@@ -230,6 +233,53 @@
           if (!menu.contains(event.target)) menu.open=false;
         });
       }
+    }
+
+    for (const review of document.querySelectorAll('main .mui-186c6c')) {
+      const fields=[...review.querySelectorAll('input:not([aria-hidden="true"]),textarea:not([aria-hidden="true"])')];
+      for (const field of fields) {
+        field.readOnly=false;
+        field.required=true;
+      }
+      review.querySelector('button.mui-1mb3hz7')?.addEventListener('click',()=>{
+        fields.find(field=>!field.validity.valid)?.reportValidity();
+      });
+    }
+
+    for (const carousel of document.querySelectorAll('.demo-banners,.demo-reviews,.demo-partners')) {
+      let drag;
+      let suppressClick=false;
+      carousel.addEventListener('pointerdown',event=>{
+        if(event.pointerType!=='mouse'||event.button!==0)return;
+        suppressClick=false;
+        drag={id:event.pointerId,x:event.clientX,left:carousel.scrollLeft};
+      });
+      carousel.addEventListener('pointermove',event=>{
+        if(!drag||drag.id!==event.pointerId)return;
+        if(!event.buttons){finish();return;}
+        const distance=event.clientX-drag.x;
+        if(!suppressClick&&Math.abs(distance)<6)return;
+        if(!suppressClick){
+          suppressClick=true;
+          carousel.classList.add('ua-carousel-dragging');
+          carousel.setPointerCapture(event.pointerId);
+        }
+        carousel.scrollLeft=drag.left-distance;
+      });
+      function finish() {
+        if(!drag)return;
+        drag=null;
+        carousel.classList.remove('ua-carousel-dragging');
+      }
+      carousel.addEventListener('pointerup',finish);
+      carousel.addEventListener('pointercancel',finish);
+      carousel.addEventListener('lostpointercapture',finish);
+      carousel.addEventListener('click',event=>{
+        if(!suppressClick)return;
+        suppressClick=false;
+        event.preventDefault();
+        event.stopPropagation();
+      },true);
     }
 
     const top=element('button','ua-back-top');
@@ -267,7 +317,7 @@
 
     if(/\/(aml-checker|crypto-deposit)(?:\/|$)/.test(location.pathname)){
       const script=document.createElement('script');
-      script.src=new URL('services-ui.js?v=mobile',base);
+      script.src=new URL('services-ui.js?v=forms',base);
       document.head.append(script);
     }
   }
