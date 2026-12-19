@@ -448,6 +448,24 @@ body:has(.demo-mobile-menu[open]) {
 
 .swiper:is(.demo-banners,.demo-reviews,.demo-partners) {
   cursor: grab;
+  overflow: hidden;
+  scroll-snap-type: none;
+  scroll-behavior: auto;
+  touch-action: pan-y;
+}
+.swiper:is(.demo-banners,.demo-reviews,.demo-partners) .swiper-wrapper {
+  will-change: transform;
+}
+.swiper:is(.demo-banners,.demo-reviews,.demo-partners) .swiper-slide a,
+.swiper:is(.demo-banners,.demo-reviews,.demo-partners) .swiper-slide img {
+  -webkit-user-drag: none;
+  user-select: none;
+}
+.swiper:is(.demo-banners,.demo-reviews,.demo-partners) .swiper-slide a {
+  cursor: grab;
+}
+.swiper:is(.demo-banners,.demo-reviews,.demo-partners).ua-carousel-dragging .swiper-slide a {
+  cursor: grabbing;
 }
 .swiper.demo-carousel.ua-carousel-dragging {
   scroll-behavior: auto;
