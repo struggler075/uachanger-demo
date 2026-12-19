@@ -30,6 +30,20 @@
   const form = main.querySelector('.mui-1mvi9n2');
   if (form) {
     form.classList.add('ua-request-form');
+    for (const [index,card] of [...form.querySelectorAll('.mui-fhlor8')].entries()) {
+      const button = card.querySelector('.mui-3eq5sv button');
+      const content = card.querySelector('.MuiCollapse-root');
+      if (!button||!content) continue;
+      content.id = 'ua-regulation-'+index;
+      button.setAttribute('aria-controls',content.id);
+      button.setAttribute('aria-expanded','true');
+      button.setAttribute('aria-label',card.querySelector('h3')?.textContent.trim()||'');
+      button.addEventListener('click',()=>{
+        content.hidden=!content.hidden;
+        button.setAttribute('aria-expanded',String(!content.hidden));
+      });
+    }
+
     const destination = location.pathname.match(/-to-([\w.-]+)(?:\/|$)/i)?.[1]?.toUpperCase();
     const memoLabels = {GRAM:'MEMO',TON:'MEMO',XRP:'Destination tag',XLM:'MEMO',ATOM:'MEMO',EOS:'MEMO'};
     const wallet = form.querySelector('legend input[type="text"]:not([inputmode]):not([role])');
