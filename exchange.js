@@ -76,6 +76,39 @@
     return Number(normalized);
   }
 
+  function formatAmount(value) {
+    const source=String(value).replace(/\s/g,'').replace(/[^\d.,]/g,'');
+    const separator=source.search(/[.,]/);
+    const integer=(separator<0?source:source.slice(0,separator)).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+    if(separator<0)return integer;
+    const fraction=source.slice(separator+1).replace(/[.,]/g,'');
+    return integer+source[separator]+fraction;
+  }
+
+  function formatAmountField(field) {
+    const original=field.value;
+    const formatted=formatAmount(original);
+    if(original===formatted)return;
+    const selectionStart=field.selectionStart;
+    const selectionEnd=field.selectionEnd;
+    const beforeStart=selectionStart==null?'':original.slice(0,selectionStart);
+    const beforeEnd=selectionEnd==null?'':original.slice(0,selectionEnd);
+    const caret=(prefix)=>{
+      const digitCount=(prefix.match(/\d/g)||[]).length;
+      let offset=0,seen=0;
+      while(offset<formatted.length&&seen<digitCount){if(/\d/.test(formatted[offset]))seen++;offset++;}
+      if(/[.,]/.test(prefix)){
+        const decimalAt=formatted.search(/[.,]/);
+        if(decimalAt>=0)offset=Math.max(offset,decimalAt+1);
+      }
+      return offset;
+    };
+    field.value=formatted;
+    if(selectionStart!=null){
+      try{field.setSelectionRange(caret(beforeStart),caret(beforeEnd));}catch{}
+    }
+  }
+
   function rounded(value, digits = 6) {
     if (!Number.isFinite(value)) return '';
     const places = Math.max(0, Math.min(Number(digits) || 0, 12));
@@ -301,21 +334,27 @@
     const pair = widget.pair;
     if (!pair?.tiers.length) return;
     const copy = labels[widget.lang];
-    const title = element('h2','',copy[9]);
+    const title = element('h2','exchange-tier-title',copy[9]);
+    const dismiss=element('button','exchange-tier-dismiss');
+    dismiss.setAttribute('aria-label',copy[2]);
+    dismiss.innerHTML='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M17 7L7 17M7 7L17 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    dismiss.addEventListener('click',()=>tiersDialog.close());
+    const content=element('div','exchange-tier-content');
     const rows = element('div','exchange-tier-list');
     const rangeCurrency = ['get','to','receive'].includes(pair.side) ? pair.to : pair.from;
     for (const [min,max,rate] of pair.tiers) {
       const row = element('div','exchange-tier');
       if (widget.tier?.[0] === min) row.classList.add('is-current');
       row.append(
-        element('strong','',grouped(min)+' - '+grouped(max)+' '+rangeCurrency.unit),
-        element('span','',copy[14]+': 1 '+pair.from.unit+' - '+rounded(rate,12)+' '+pair.to.unit)
+        element('h2','exchange-tier-amount',grouped(min)+' - '+grouped(max)+' '+rangeCurrency.unit),
+        element('p','exchange-tier-rate',copy[14]+': 1 '+pair.from.unit+' - '+rounded(rate,12)+' '+pair.to.unit)
       );
       rows.append(row);
     }
     const close = element('button','exchange-tier-close','OK');
     close.addEventListener('click', () => tiersDialog.close());
-    tiersDialog.replaceChildren(title,rows,close);
+    content.append(rows,close);
+    tiersDialog.replaceChildren(dismiss,title,content);
     if (!tiersDialog.open) tiersDialog.showModal();
   }
 
@@ -344,13 +383,13 @@
       this.status.setAttribute('role','status');
       this.status.hidden = true;
       this.rate = root.querySelector('.mui-qufb3x') || element('p','exchange-inline-rate');
-      this.range = root.querySelector('.mui-1dq2mrs') || element('button','exchange-range-trigger');
+      this.range = root.querySelector('.mui-1dq2mrs') || element('button','MuiButtonBase-root MuiButton-root MuiButton-outlined MuiButton-outlinedPrimary MuiButton-sizeSmall MuiButton-outlinedSizeSmall MuiButton-colorPrimary mui-1dq2mrs');
       this.range.removeAttribute('popovertarget');
       this.range.addEventListener('click',()=>showTiers(this));
       if (!root.contains(this.range)) {
         this.range.hidden = true;
-        const swap = root.querySelector('.mui-b1ku5m');
-        if (swap) swap.after(this.range);
+        const header=root.querySelector('.mui-1kajwyr');
+        if(header)header.append(this.range);
         else root.prepend(this.range);
       }
       if (!root.contains(this.rate)) {
@@ -364,8 +403,9 @@
       this.amounts.forEach((amount,side)=>{
         amount.readOnly = false;
         amount.setAttribute('autocomplete','off');
-        amount.addEventListener('input',()=>this.quote(side,true));
-        amount.addEventListener('blur',()=>this.quote(side,false));
+        formatAmountField(amount);
+        amount.addEventListener('input',()=>{formatAmountField(amount);this.quote(side,true);});
+        amount.addEventListener('blur',()=>{formatAmountField(amount);this.quote(side,false);});
       });
       this.controls.forEach((control,side)=>{
         control.removeAttribute('readonly');
@@ -415,10 +455,10 @@
     activate() {
       if (!this.ready) {
         const [from,to] = activePair || this.defaultPair;
-        if (activeGiving) this.amounts[0].value = activeGiving;
+        if (activeGiving) this.amounts[0].value = formatAmount(activeGiving);
         this.ready = this.load(from,to,!directionRoute).catch(()=>this.showUnavailable());
       } else if (activePair && (this.selected[0]?.id!==activePair[0] || this.selected[1]?.id!==activePair[1])) {
-        this.amounts[0].value = activeGiving || this.amounts[0].value;
+        this.amounts[0].value = activeGiving ? formatAmount(activeGiving) : this.amounts[0].value;
         this.ready = this.load(...activePair,!directionRoute).catch(()=>this.showUnavailable());
       } else if (activeGiving && this.amounts[0].value!==activeGiving) {
         this.amounts[0].value = activeGiving;
@@ -571,10 +611,10 @@
         const tierIndex=pair.tiers.indexOf(tier);
         this.range.textContent=labels[this.lang][8]+(tierIndex>=0 ? ': '+(tierIndex+1) : '');
       }
-      this.amounts[1-side].value=rounded(result,pair.precision[1-side] ?? 6);
+      this.amounts[1-side].value=formatAmount(rounded(result,pair.precision[1-side] ?? 6));
       if (this.root.getBoundingClientRect().width) {
         activePair=[pair.from.id,pair.to.id];
-        if (Number.isFinite(value)) activeGiving=this.amounts[0].value;
+        if (Number.isFinite(value)) activeGiving=this.amounts[0].value.replace(/\s/g,'').replace(',','.');
       }
       const min=pair.limits[side*2],max=pair.limits[side*2+1];
       const finite=Number.isFinite(value);
@@ -584,6 +624,8 @@
         label.classList.toggle('exchange-limit-invalid',
           (index===side*2 && belowMin) || (index===side*2+1 && aboveMax));
       });
+      this.amounts[side].closest('.MuiInputBase-root')?.classList.toggle('Mui-error',belowMin||aboveMax);
+      this.amounts[1-side].closest('.MuiInputBase-root')?.classList.remove('Mui-error');
       const valid=finite && value>0 && !belowMin && !aboveMax;
       const showError=!valid && (Boolean(String(this.amounts[side].value).trim()) || typing || force);
       this.status.hidden=!showError || belowMin || aboveMax;

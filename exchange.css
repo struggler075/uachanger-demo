@@ -236,42 +236,90 @@
 }
 
 .exchange-tiers {
-  width: min(460px, calc(100vw - 32px));
-  padding: 24px;
+  box-sizing: border-box;
+  width: min(600px, calc(100vw - 64px));
+  max-width: calc(100vw - 64px);
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  padding: 0;
   border: 0;
-  border-radius: 12px;
+  border-radius: 8px;
   background: #f6f6f6;
   color: #000;
+  box-shadow: 0 11px 15px -7px rgba(0,0,0,.2), 0 24px 38px 3px rgba(0,0,0,.14), 0 9px 46px 8px rgba(0,0,0,.12);
 }
 
-.exchange-tiers h2 {
-  margin: 0 0 16px;
-  font-size: 22px;
+.exchange-tier-title {
+  padding: 24px 24px 16px;
+  margin: 0;
+  font: 500 20px/28px Raleway, "Raleway Fallback", sans-serif;
+}
+
+.exchange-tier-dismiss {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 5px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #000;
+  cursor: pointer;
+}
+
+.exchange-tier-dismiss:hover {
+  background: rgba(0,0,0,.04);
+}
+
+.exchange-tier-content {
+  padding: 0 24px 24px;
 }
 
 .exchange-tier {
-  display: grid;
-  gap: 4px;
-  padding: 12px;
-  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: #ededed;
 }
 
+.exchange-tier + .exchange-tier { margin-top: 8px; }
+
 .exchange-tier.is-current {
-  background: #e3e7f7;
+  background: #1145ff;
+}
+
+.exchange-tier-amount {
+  margin: 0;
+  font: 500 24px/28px Raleway, "Raleway Fallback", sans-serif;
+}
+
+.exchange-tier-rate {
+  margin: 8px 0 0;
+  font: 500 14px/20px Raleway, "Raleway Fallback", sans-serif;
 }
 
 .exchange-tier-close {
-  display: block;
-  min-width: 80px;
-  padding: 8px 16px;
-  margin: 12px 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 88px;
+  min-height: 49px;
+  padding: 15px 40px;
+  margin: 24px auto 0;
   border: 0;
   border-radius: 8px;
   background: #1145ff;
   color: #fff;
-  font: inherit;
+  font: 500 16px/19px Raleway, "Raleway Fallback", sans-serif;
   cursor: pointer;
 }
+
+.MuiInputBase-root.Mui-error { border-color: #d32f2f !important; }
 
 .exchange-copy-toast {
   position: absolute;
@@ -285,4 +333,4 @@
   font-size: 13px;
 }
 
-.exchange-limit-invalid.mui-bvy0lq { color: rgb(211, 47, 47); }
+.exchange-limit-invalid.mui-bvy0lq { color: #d32f2f !important; }

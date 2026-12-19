@@ -23,17 +23,18 @@
   z-index: 3;
   display: flex;
   flex-direction: column;
-  min-width: max-content;
+  min-width: 116px;
   padding: 8px 0;
   background: #ededed;
 }
 
 .demo-language-options a {
-  display: grid;
-  min-height: 48px;
-  place-items: center;
-  padding: 0 16px;
+  display: flex;
+  min-height: 31px;
+  align-items: center;
+  padding: 6px 16px;
   color: #000;
+  font: 500 16px/19px Raleway, "Raleway Fallback", sans-serif;
   text-decoration: none;
 }
 
