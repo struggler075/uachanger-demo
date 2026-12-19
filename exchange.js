@@ -324,6 +324,11 @@
   let activeGiving;
   const directionRoute = /\/exchange\/[\w.-]+-to-[\w.-]+(?:\/|$)/i.test(location.pathname);
 
+  document.querySelectorAll('main input[readonly]:not([type="hidden"]):not([aria-hidden="true"]), main textarea[readonly]:not([aria-hidden="true"])').forEach(field=>{
+    field.readOnly=false;
+    field.removeAttribute('readonly');
+  });
+
   class ExchangeWidget {
     constructor(root, defaultPair) {
       this.root = root;
