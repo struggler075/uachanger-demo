@@ -30,7 +30,7 @@
   const form = main.querySelector('.mui-1mvi9n2');
   if (form) {
     form.classList.add('ua-request-form');
-    for (const [index,card] of [...form.querySelectorAll('.mui-fhlor8')].entries()) {
+    for (const [index,card] of [...main.querySelectorAll('.mui-fhlor8')].entries()) {
       const button = card.querySelector('.mui-3eq5sv button');
       const content = card.querySelector('.MuiCollapse-root');
       if (!button||!content) continue;
