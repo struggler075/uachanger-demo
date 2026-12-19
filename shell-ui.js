@@ -258,6 +258,8 @@
           wrapper.style.transition=animate?'transform 300ms ease':'none';
           wrapper.style.transform=`translate3d(${-index*width()}px,0,0)`;
         };
+        carousel.querySelectorAll('a,img').forEach(node=>{node.draggable=false;});
+        carousel.addEventListener('dragstart',event=>event.preventDefault());
         const stop=()=>clearInterval(autoplay);
         const start=()=>{
           stop();

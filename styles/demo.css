@@ -180,6 +180,20 @@ body:has(.demo-mobile-menu[open]) {
   height: auto;
 }
 
+.demo-banners .swiper-slide a,
+.demo-banners .swiper-slide img {
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+.demo-banners .swiper-slide a {
+  cursor: grab;
+}
+
+.demo-banners.ua-carousel-dragging .swiper-slide a {
+  cursor: grabbing;
+}
+
 .demo-reviews .swiper-wrapper,
 .demo-partners .swiper-wrapper {
   gap: 24px;
